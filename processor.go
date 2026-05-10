@@ -16,19 +16,24 @@ import (
 
 const maxPasses = 16
 
+// Processor resolves function call sites in CUE documents by iteratively
+// rewriting the AST until all calls are replaced with their results.
 type Processor struct {
 	registry *Registry
 	pkg      string
 }
 
+// NewProcessor creates a Processor that recognizes function calls under the default "op" package.
 func NewProcessor(r *Registry) *Processor {
 	return &Processor{registry: r, pkg: "op"}
 }
 
+// NewProcessorWithPackage creates a Processor that recognizes function calls under the given package name.
 func NewProcessorWithPackage(r *Registry, pkg string) *Processor {
 	return &Processor{registry: r, pkg: pkg}
 }
 
+// ProcessFile reads a CUE file and evaluates it, resolving all function calls.
 func (p *Processor) ProcessFile(ctx context.Context, filename string) (cue.Value, error) {
 	data, err := os.ReadFile(filename)
 	if err != nil {
@@ -37,6 +42,7 @@ func (p *Processor) ProcessFile(ctx context.Context, filename string) (cue.Value
 	return p.ProcessSource(ctx, string(data))
 }
 
+// ProcessSource parses a CUE source string and evaluates it, resolving all function calls.
 func (p *Processor) ProcessSource(ctx context.Context, src string) (cue.Value, error) {
 	for pass := 0; pass < maxPasses; pass++ {
 		f, err := parser.ParseFile("input.cue", src)

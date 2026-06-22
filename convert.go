@@ -1,10 +1,12 @@
 package ewe
 
 import (
+	"encoding/json"
 	"fmt"
 	"reflect"
 	"sort"
 	"strconv"
+	"strings"
 
 	"cuelang.org/go/cue"
 	"cuelang.org/go/cue/ast"
@@ -36,6 +38,16 @@ func goToCUEExpr(val any) (ast.Expr, error) {
 	switch v := val.(type) {
 	case RevealedSecret, *RevealedSecret:
 		return nil, fmt.Errorf("goToCUEExpr: refusing to render a revealed secret into CUE source (fail-closed)")
+
+	case json.Number:
+		// Preserve number type from JSON: an integral value (no '.', 'e', 'E')
+		// renders as an INT so it interpolates as "1", not "1.0" — critical for
+		// entity IDs spliced into URLs/paths. Everything else is a FLOAT.
+		s := v.String()
+		if strings.ContainsAny(s, ".eE") {
+			return &ast.BasicLit{Kind: token.FLOAT, Value: s}, nil
+		}
+		return &ast.BasicLit{Kind: token.INT, Value: s}, nil
 
 	case string:
 		return &ast.BasicLit{Kind: token.STRING, Value: strconv.Quote(v)}, nil

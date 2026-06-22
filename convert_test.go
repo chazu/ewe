@@ -1,6 +1,7 @@
 package ewe
 
 import (
+	"encoding/json"
 	"math"
 	"reflect"
 	"testing"
@@ -600,5 +601,22 @@ func TestRoundTrip(t *testing.T) {
 				t.Fatalf("round-trip mismatch: input=%v got=%v", tt.input, got)
 			}
 		})
+	}
+}
+
+func TestGoToCUEExprJSONNumber(t *testing.T) {
+	intExpr, err := goToCUEExpr(json.Number("1"))
+	if err != nil {
+		t.Fatalf("int json.Number: %v", err)
+	}
+	if lit, ok := intExpr.(*ast.BasicLit); !ok || lit.Kind != token.INT || lit.Value != "1" {
+		t.Errorf("json.Number(\"1\") => %#v, want INT 1", intExpr)
+	}
+	floatExpr, err := goToCUEExpr(json.Number("1.5"))
+	if err != nil {
+		t.Fatalf("float json.Number: %v", err)
+	}
+	if lit, ok := floatExpr.(*ast.BasicLit); !ok || lit.Kind != token.FLOAT || lit.Value != "1.5" {
+		t.Errorf("json.Number(\"1.5\") => %#v, want FLOAT 1.5", floatExpr)
 	}
 }

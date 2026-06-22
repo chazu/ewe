@@ -11,6 +11,22 @@ import (
 	"cuelang.org/go/cue/token"
 )
 
+// RevealedSecret wraps a revealed secret value. It is the fail-closed sentinel
+// of the ewe secret model: a Go sink may receive a RevealedSecret from its
+// reveal closure and must unwrap it at the syscall. If a revealed secret ever
+// reaches goToCUEExpr — i.e. a sink wrongly tried to splice it back into CUE
+// source — conversion is a hard error rather than a rendered literal, turning a
+// silent leak into a build failure (defense-in-depth behind the keystone
+// property that a ref struct cannot be interpolated into a CUE string).
+type RevealedSecret struct{ value string }
+
+// NewRevealedSecret wraps a revealed secret value.
+func NewRevealedSecret(s string) RevealedSecret { return RevealedSecret{value: s} }
+
+// Value returns the wrapped plaintext. Sinks call this at the syscall; callers
+// must not log or otherwise persist the result.
+func (r RevealedSecret) Value() string { return r.value }
+
 // goToCUEExpr converts a Go value to a CUE AST expression node.
 func goToCUEExpr(val any) (ast.Expr, error) {
 	if val == nil {
@@ -18,6 +34,9 @@ func goToCUEExpr(val any) (ast.Expr, error) {
 	}
 
 	switch v := val.(type) {
+	case RevealedSecret, *RevealedSecret:
+		return nil, fmt.Errorf("goToCUEExpr: refusing to render a revealed secret into CUE source (fail-closed)")
+
 	case string:
 		return &ast.BasicLit{Kind: token.STRING, Value: strconv.Quote(v)}, nil
 

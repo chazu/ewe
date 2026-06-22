@@ -277,11 +277,16 @@ func cueValueToGo(v cue.Value) (any, error) {
 		}
 		result := make(map[string]any)
 		for iter.Next() {
+			sel := iter.Selector()
+			key := sel.String()
+			if sel.IsString() {
+				key = sel.Unquoted() // strip quotes from labels like "PRIVATE-TOKEN"
+			}
 			val, err := cueValueToGo(iter.Value())
 			if err != nil {
-				return nil, fmt.Errorf("field %q: %w", iter.Selector().String(), err)
+				return nil, fmt.Errorf("field %q: %w", key, err)
 			}
-			result[iter.Selector().String()] = val
+			result[key] = val
 		}
 		return result, nil
 

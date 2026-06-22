@@ -1,15 +1,33 @@
 package ewe
 
 import (
+	"encoding/json"
 	"fmt"
 	"reflect"
 	"sort"
 	"strconv"
+	"strings"
 
 	"cuelang.org/go/cue"
 	"cuelang.org/go/cue/ast"
 	"cuelang.org/go/cue/token"
 )
+
+// RevealedSecret wraps a revealed secret value. It is the fail-closed sentinel
+// of the ewe secret model: a Go sink may receive a RevealedSecret from its
+// reveal closure and must unwrap it at the syscall. If a revealed secret ever
+// reaches goToCUEExpr — i.e. a sink wrongly tried to splice it back into CUE
+// source — conversion is a hard error rather than a rendered literal, turning a
+// silent leak into a build failure (defense-in-depth behind the keystone
+// property that a ref struct cannot be interpolated into a CUE string).
+type RevealedSecret struct{ value string }
+
+// NewRevealedSecret wraps a revealed secret value.
+func NewRevealedSecret(s string) RevealedSecret { return RevealedSecret{value: s} }
+
+// Value returns the wrapped plaintext. Sinks call this at the syscall; callers
+// must not log or otherwise persist the result.
+func (r RevealedSecret) Value() string { return r.value }
 
 // goToCUEExpr converts a Go value to a CUE AST expression node.
 func goToCUEExpr(val any) (ast.Expr, error) {
@@ -18,6 +36,19 @@ func goToCUEExpr(val any) (ast.Expr, error) {
 	}
 
 	switch v := val.(type) {
+	case RevealedSecret, *RevealedSecret:
+		return nil, fmt.Errorf("goToCUEExpr: refusing to render a revealed secret into CUE source (fail-closed)")
+
+	case json.Number:
+		// Preserve number type from JSON: an integral value (no '.', 'e', 'E')
+		// renders as an INT so it interpolates as "1", not "1.0" — critical for
+		// entity IDs spliced into URLs/paths. Everything else is a FLOAT.
+		s := v.String()
+		if strings.ContainsAny(s, ".eE") {
+			return &ast.BasicLit{Kind: token.FLOAT, Value: s}, nil
+		}
+		return &ast.BasicLit{Kind: token.INT, Value: s}, nil
+
 	case string:
 		return &ast.BasicLit{Kind: token.STRING, Value: strconv.Quote(v)}, nil
 
@@ -277,11 +308,16 @@ func cueValueToGo(v cue.Value) (any, error) {
 		}
 		result := make(map[string]any)
 		for iter.Next() {
+			sel := iter.Selector()
+			key := sel.String()
+			if sel.IsString() {
+				key = sel.Unquoted() // strip quotes from labels like "PRIVATE-TOKEN"
+			}
 			val, err := cueValueToGo(iter.Value())
 			if err != nil {
-				return nil, fmt.Errorf("field %q: %w", iter.Selector().String(), err)
+				return nil, fmt.Errorf("field %q: %w", key, err)
 			}
-			result[iter.Selector().String()] = val
+			result[key] = val
 		}
 		return result, nil
 

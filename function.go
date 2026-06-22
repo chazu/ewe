@@ -3,6 +3,7 @@ package ewe
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -135,6 +136,42 @@ func MathFunc(name string, f func(a, b float64) (float64, error)) Function {
 				return nil, fmt.Errorf("%s: argument 1: %w", name, err)
 			}
 			return f(a, b)
+		},
+	}
+}
+
+// Secretf creates the #Secretf sugar function: it builds a secret-template
+// reference struct {"$secretTemplate": tmpl, refs: [...]} and validates that the
+// placeholder count matches the ref count. It is pure (no resolver, no I/O) and
+// returns a struct, so its result is exfil-safe — a struct cannot be
+// interpolated into a string in CUE, so a secret ref can never become plaintext
+// in the CUE layer. The reveal happens only inside Go sinks (the mu side).
+func Secretf(name string) Function {
+	return Function{
+		Name:       name,
+		ParamTypes: []CUEType{TypeString},
+		Variadic:   true,
+		ResultType: TypeStruct,
+		Execute: func(_ context.Context, args []any) (any, error) {
+			if len(args) < 1 {
+				return nil, fmt.Errorf("%s: need a template", name)
+			}
+			tmpl, ok := args[0].(string)
+			if !ok {
+				return nil, fmt.Errorf("%s: template must be a string, got %T", name, args[0])
+			}
+			if n := strings.Count(tmpl, "{}"); n != len(args)-1 {
+				return nil, fmt.Errorf("%s: template has %d placeholders, got %d refs", name, n, len(args)-1)
+			}
+			refs := make([]any, len(args)-1)
+			for i, a := range args[1:] {
+				s, ok := a.(string)
+				if !ok {
+					return nil, fmt.Errorf("%s: ref %d must be a string, got %T", name, i, a)
+				}
+				refs[i] = s
+			}
+			return map[string]any{"$secretTemplate": tmpl, "refs": refs}, nil
 		},
 	}
 }

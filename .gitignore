@@ -1,0 +1,2 @@
+# pkg/ contains public source packages, not GOPATH build artifacts.
+!/pkg/

@@ -1,6 +1,6 @@
-// Package ewe evaluates CUE documents that call Go functions, replacing
+// Package cuefunc evaluates CUE documents that call Go functions, replacing
 // function call sites with their results through iterative AST rewriting.
-package ewe
+package cuefunc
 
 import (
 	"context"

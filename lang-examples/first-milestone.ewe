@@ -1,0 +1,157 @@
+// First milestone: recursive reasoning over an immutable CUE inventory.
+//
+// DESIGN EXAMPLE, not executable by today's ewe. The companion parser,
+// query engine, refine operation, and query options below are proposed syntax.
+// The adjacent cue.mod/ and infra/ form an ordinary CUE module.
+//
+// Contract illustrated here:
+//   - Logical variables (?id) are distinct from CUE references (infra.#Service).
+//   - Relation arguments retain CUE constraints, not just concrete JSON data.
+//   - Matching/refinement narrows a branch; it does not update source facts.
+//   - entails tests existing information without adding the tested constraint.
+//   - Multiple derivations share an answer; answers have set semantics.
+//   - Object identity and snapshot identity participate in table keys.
+//   - An answer's constraints and its evidence remain separately inspectable.
+//
+// For this milestone, entails receives a description from a preceding source
+// goal. It does not choose defaults to establish observational evidence.
+// General scheduling of entailment over still-unbound variables is deferred.
+
+use cue "ewe.example/milestone/infra" as infra
+
+protocol Inventory {
+    relation service(id: string, description: infra.#Service)
+    relation depends_on(service: string, dependency: string)
+}
+
+// The host supplies one immutable snapshot. Existing ewe Go functions can
+// prepare that snapshot before querying; queries perform no external I/O.
+// These literal facts stand in for that host-supplied data.
+object observed implements Inventory {
+    service("billing", cue {
+        name: "billing"
+        environment: "production"
+        replicas: 3
+    })
+
+    // Incomplete information is intentional. Nothing establishes ledger's
+    // environment or a replica count greater than one.
+    service("ledger", cue {
+        name: "ledger"
+        environment: "dev" | "production"
+        replicas: int & >=1
+    })
+
+    service("database", cue {
+        name: "database"
+        environment: "production"
+        replicas: 2
+    })
+
+    service("cache", cue {
+        name: "cache"
+        environment: "dev"
+        replicas: 1
+    })
+
+    depends_on("billing", "ledger")
+    depends_on("ledger", "database")
+    depends_on("database", "ledger") // A cycle: tabling must reuse answers.
+    depends_on("cache", "database")
+}
+
+// The same rules can be instantiated over another Inventory snapshot.
+// Private helpers are the default; only declared public relations are exposed.
+object analysis(source: Inventory) {
+    public relation reachable(service: string, dependency: string)
+    public relation known_production(id: string)
+    public relation production_candidate(id: string, description: infra.#Production)
+
+    reachable(?service, ?dependency) if {
+        source.depends_on(?service, ?dependency)
+    }
+
+    reachable(?service, ?dependency) if {
+        source.depends_on(?service, ?next)
+        reachable(?next, ?dependency)
+    }
+
+    // Establish what the snapshot already tells us. Compatibility alone
+    // cannot satisfy this goal.
+    known_production(?id) if {
+        source.service(?id, ?description)
+        entails(?description, infra.#Production)
+    }
+
+    // Explore a possible description. refine(input, constraint, output)
+    // unifies input with constraint into a separate branch-local output.
+    // A conflict rejects this branch, not the entire query.
+    // This relation proposes configurations; it asserts no deployment event.
+    production_candidate(?id, ?candidate) if {
+        source.service(?id, ?description)
+        refine(?description, infra.#Production, ?candidate)
+    }
+}
+
+// Query 1: recursive traversal terminates for this finite cyclic inventory.
+ask analysis(observed).reachable("billing", ?dependency)
+// Expected complete result (answer order is unspecified):
+//   answers: [{dependency: "ledger"}, {dependency: "database"}]
+//   search: "complete"
+//
+// database has a proof using billing -> ledger and ledger -> database.
+// There are arbitrarily many paths through the cycle, but only two distinct
+// bindings here. A shared explanation graph records derivations without
+// expanding every possible path into a separate answer.
+
+// Query 2: production is established only for billing and database.
+ask analysis(observed).known_production(?id)
+// Expected:
+//   answers: [{id: "billing"}, {id: "database"}]
+//   search: "complete"
+//
+// billing's explanation references its service fact, the known_production
+// rule, and the successful entailment test against infra.#Production.
+// ledger is compatible with production, but does not entail it.
+// cache conflicts with the requirement.
+
+// Query 3: return remaining constraints instead of choosing arbitrary values.
+ask analysis(observed).production_candidate("ledger", ?description)
+// Expected CUE-shaped result:
+//   answers: [{description: {
+//       name: "ledger"
+//       environment: "production"
+//       replicas: int & >=2
+//   }}]
+//   search: "complete"
+//
+// This answer is partial even though the SEARCH is complete. No replica count
+// was enumerated or selected. Its explanation contains both ledger's source
+// fact and the extra production constraint used to construct this proposal.
+
+// Query 4: conflicting candidates do not discard successful alternatives.
+ask analysis(observed).production_candidate(?id, ?description)
+// Expected ids: billing, ledger, database; search: "complete".
+// cache's branch has a constraint conflict. That is a branch rejection;
+// malformed source, missing imports, and evaluator faults are query errors.
+
+// Query 5: the proposal did not mutate the observation or create evidence.
+ask analysis(observed).known_production("ledger")
+// Expected: answers: []; search: "complete".
+// This says the query has no proof in this snapshot. It does not establish
+// that ledger is in dev, or that a production deployment is impossible.
+
+// Query 6: bounded evaluation reports its search status independently of
+// any answers it has already found. The host can also cancel a query.
+ask analysis(observed).reachable("billing", ?dependency) with {
+    work_limit: 1
+    explain: true
+}
+// Expected: search: "incomplete"; reason: "work_limit".
+// answers may be empty or a subset of the complete result, depending on the
+// evaluator's accounting. Every returned answer still has a valid derivation.
+// Work includes goal expansion, table operations, and CUE constraint work;
+// a limit reached inside a constraint operation must not count as a conflict.
+// The runtime must support interruption/accounting at those boundaries;
+// merely counting rules does not implement this contract.
+// An empty incomplete result never means the query completed with no answer.

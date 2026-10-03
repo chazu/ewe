@@ -1,5 +1,7 @@
 # ewe: CUE Custom Function Execution Library
 
+Historical plan for the original library. The implemented library and its tests now live in [`pkg/cuefunc`](pkg/cuefunc), imported as `github.com/chazu/ewe/pkg/cuefunc`. The paths and API sketches below record the original design; see [README.md](README.md) for current usage.
+
 A standalone Go library that lets you define Go functions, reference them in CUE files, and execute the CUE with those functions resolved to concrete values.
 
 ## What pudl Does

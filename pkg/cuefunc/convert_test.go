@@ -1,4 +1,4 @@
-package ewe
+package cuefunc
 
 import (
 	"encoding/json"

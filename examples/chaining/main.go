@@ -7,17 +7,17 @@ import (
 	"strings"
 
 	"cuelang.org/go/cue"
-	"github.com/chazu/ewe"
+	"github.com/chazu/ewe/pkg/cuefunc"
 )
 
 func main() {
-	reg := ewe.NewRegistry()
+	reg := cuefunc.NewRegistry()
 
-	reg.MustRegister(ewe.StringFunc("#Uppercase", func(s string) (string, error) {
+	reg.MustRegister(cuefunc.StringFunc("#Uppercase", func(s string) (string, error) {
 		return strings.ToUpper(s), nil
 	}))
 
-	reg.MustRegister(ewe.StringFunc("#Reverse", func(s string) (string, error) {
+	reg.MustRegister(cuefunc.StringFunc("#Reverse", func(s string) (string, error) {
 		runes := []rune(s)
 		for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
 			runes[i], runes[j] = runes[j], runes[i]
@@ -25,7 +25,7 @@ func main() {
 		return string(runes), nil
 	}))
 
-	reg.MustRegister(ewe.StringsFunc("#Concat", func(parts ...string) (string, error) {
+	reg.MustRegister(cuefunc.StringsFunc("#Concat", func(parts ...string) (string, error) {
 		return strings.Join(parts, ""), nil
 	}))
 
@@ -47,7 +47,7 @@ step3: op.#Reverse & { args: [step2.result] }
 `
 
 	ctx := context.Background()
-	val, err := ewe.ProcessSource(ctx, reg, src)
+	val, err := cuefunc.ProcessSource(ctx, reg, src)
 	if err != nil {
 		log.Fatalf("ProcessSource failed: %v", err)
 	}

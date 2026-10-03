@@ -7,18 +7,18 @@ import (
 	"strings"
 
 	"cuelang.org/go/cue"
-	"github.com/chazu/ewe"
+	"github.com/chazu/ewe/pkg/cuefunc"
 )
 
 func main() {
 	// Create a registry and register functions.
-	reg := ewe.NewRegistry()
+	reg := cuefunc.NewRegistry()
 
-	reg.MustRegister(ewe.StringFunc("#Uppercase", func(s string) (string, error) {
+	reg.MustRegister(cuefunc.StringFunc("#Uppercase", func(s string) (string, error) {
 		return strings.ToUpper(s), nil
 	}))
 
-	reg.MustRegister(ewe.MathFunc("#Add", func(a, b float64) (float64, error) {
+	reg.MustRegister(cuefunc.MathFunc("#Add", func(a, b float64) (float64, error) {
 		return a + b, nil
 	}))
 
@@ -31,7 +31,7 @@ sum:      op.#Add & { args: [17, 25] }
 `
 
 	ctx := context.Background()
-	val, err := ewe.ProcessSource(ctx, reg, src)
+	val, err := cuefunc.ProcessSource(ctx, reg, src)
 	if err != nil {
 		log.Fatalf("ProcessSource failed: %v", err)
 	}

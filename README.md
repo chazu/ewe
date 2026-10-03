@@ -1,15 +1,19 @@
 # ewe
 
-CUE custom function execution library for Go.
+Ewe is developing a companion language for relational reasoning over CUE types and values. Its existing CUE custom function execution library for Go lives in [`pkg/cuefunc`](pkg/cuefunc).
 
 ## Overview
 
-ewe lets you define Go functions, reference them in CUE files, and execute the CUE with those functions resolved to concrete values. Function calls in CUE are declared as structured data (`op.#Func & { args: [...] }`), and ewe rewrites them to `{ args: [...], result: <value> }` via pure AST rewriting. No CUE internal APIs are used -- only the stable public surface (`cue/ast`, `cue/parser`, `cue/format`, `cue/cuecontext`).
+`cuefunc` lets you define Go functions, reference them in CUE files, and execute the CUE with those functions resolved to concrete values. Function calls in CUE are declared as structured data (`op.#Func & { args: [...] }`), and `cuefunc` rewrites them to `{ args: [...], result: <value> }` via pure AST rewriting. No CUE internal APIs are used -- only the stable public surface (`cue/ast`, `cue/parser`, `cue/format`, `cue/cuecontext`).
+
+The library is public so other Go projects can embed it. Existing callers should change their import from `github.com/chazu/ewe` to `github.com/chazu/ewe/pkg/cuefunc` and use the `cuefunc` package name; exported API names and execution behavior are preserved.
+
+The proposed language example is in [`lang-examples/first-milestone.ewe`](lang-examples/first-milestone.ewe). It is illustrative; the language runtime is not implemented yet.
 
 ## Install
 
 ```
-go get github.com/chazu/ewe
+go get github.com/chazu/ewe/pkg/cuefunc
 ```
 
 ## Quick Start
@@ -24,17 +28,17 @@ import (
 	"strings"
 
 	"cuelang.org/go/cue"
-	"github.com/chazu/ewe"
+	"github.com/chazu/ewe/pkg/cuefunc"
 )
 
 func main() {
-	reg := ewe.NewRegistry()
+	reg := cuefunc.NewRegistry()
 
-	reg.MustRegister(ewe.StringFunc("#Uppercase", func(s string) (string, error) {
+	reg.MustRegister(cuefunc.StringFunc("#Uppercase", func(s string) (string, error) {
 		return strings.ToUpper(s), nil
 	}))
 
-	reg.MustRegister(ewe.MathFunc("#Add", func(a, b float64) (float64, error) {
+	reg.MustRegister(cuefunc.MathFunc("#Add", func(a, b float64) (float64, error) {
 		return a + b, nil
 	}))
 
@@ -46,7 +50,7 @@ sum:      op.#Add & { args: [17, 25] }
 `
 
 	ctx := context.Background()
-	val, err := ewe.ProcessSource(ctx, reg, src)
+	val, err := cuefunc.ProcessSource(ctx, reg, src)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -67,13 +71,13 @@ Typed constructors for common function shapes:
 
 ```go
 // string -> string
-ewe.StringFunc("#Upper", func(s string) (string, error) { ... })
+cuefunc.StringFunc("#Upper", func(s string) (string, error) { ... })
 
 // ...string -> string
-ewe.StringsFunc("#Concat", func(parts ...string) (string, error) { ... })
+cuefunc.StringsFunc("#Concat", func(parts ...string) (string, error) { ... })
 
 // (float64, float64) -> float64
-ewe.MathFunc("#Add", func(a, b float64) (float64, error) { ... })
+cuefunc.MathFunc("#Add", func(a, b float64) (float64, error) { ... })
 ```
 
 For full control, build a `Function` struct directly with a custom `Execute` func.
@@ -81,7 +85,7 @@ For full control, build a `Function` struct directly with a custom `Execute` fun
 ### Registry
 
 ```go
-reg := ewe.NewRegistry()
+reg := cuefunc.NewRegistry()
 reg.Register(f)          // returns error if name empty or duplicate
 reg.MustRegister(f)      // panics on error
 fn, ok := reg.Get(name)  // lookup by name
@@ -93,14 +97,14 @@ The registry is safe for concurrent use.
 ### Processor
 
 ```go
-proc := ewe.NewProcessor(reg)
+proc := cuefunc.NewProcessor(reg)
 val, err := proc.ProcessSource(ctx, src)   // process CUE source string
 val, err := proc.ProcessFile(ctx, path)    // read and process a CUE file
 ```
 
 ### Reflection Registration
 
-Register arbitrary Go functions without manual type wiring. ewe inspects the signature via reflection and maps Go types to CUE types automatically.
+Register arbitrary Go functions without manual type wiring. `cuefunc` inspects the signature via reflection and maps Go types to CUE types automatically.
 
 ```go
 // Without context -- plain function signature
@@ -129,8 +133,8 @@ Functions must return `(result, error)`. Parameter types `string`, `int*`, `floa
 Top-level wrappers that create a processor internally:
 
 ```go
-val, err := ewe.ProcessSource(ctx, reg, src)
-val, err := ewe.ProcessFile(ctx, reg, filename)
+val, err := cuefunc.ProcessSource(ctx, reg, src)
+val, err := cuefunc.ProcessFile(ctx, reg, filename)
 ```
 
 ## How It Works
@@ -188,7 +192,7 @@ Between passes, the processor compiles the partial source with CUE to resolve re
 By default the processor matches `op.#FuncName`. Use `NewProcessorWithPackage` to change the package name:
 
 ```go
-proc := ewe.NewProcessorWithPackage(reg, "funcs")
+proc := cuefunc.NewProcessorWithPackage(reg, "funcs")
 ```
 
 Then in CUE:

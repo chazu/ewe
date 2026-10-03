@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"cuelang.org/go/cue"
-	"github.com/chazu/ewe"
+	"github.com/chazu/ewe/pkg/cuefunc"
 )
 
 // repeat returns a string repeated n times. Demonstrates a function
@@ -17,7 +17,7 @@ func repeat(s string, n int) (string, error) {
 }
 
 // greetCtx demonstrates a function that accepts context.Context as
-// the first parameter. The context is automatically injected by ewe.
+// the first parameter. The context is automatically injected by cuefunc.
 func greetCtx(ctx context.Context, name string) (string, error) {
 	return fmt.Sprintf("Hello, %s!", name), nil
 }
@@ -29,13 +29,13 @@ func joinAll(sep string, parts ...string) (string, error) {
 }
 
 func main() {
-	reg := ewe.NewRegistry()
+	reg := cuefunc.NewRegistry()
 
-	// Register using RegisterFunc -- ewe inspects the function signature
+	// Register using RegisterFunc -- cuefunc inspects the function signature
 	// via reflection and maps Go types to CUE types automatically.
-	reg.MustRegisterFunc("#Repeat", repeat)      // func(string, int) (string, error)
-	reg.MustRegisterFunc("#Greet", greetCtx)      // func(context.Context, string) (string, error)
-	reg.MustRegisterFunc("#JoinAll", joinAll)      // func(string, ...string) (string, error)
+	reg.MustRegisterFunc("#Repeat", repeat)   // func(string, int) (string, error)
+	reg.MustRegisterFunc("#Greet", greetCtx)  // func(context.Context, string) (string, error)
+	reg.MustRegisterFunc("#JoinAll", joinAll) // func(string, ...string) (string, error)
 
 	src := `
 import "op"
@@ -46,7 +46,7 @@ joined:   op.#JoinAll & { args: ["-", "alpha", "beta", "gamma"] }
 `
 
 	ctx := context.Background()
-	val, err := ewe.ProcessSource(ctx, reg, src)
+	val, err := cuefunc.ProcessSource(ctx, reg, src)
 	if err != nil {
 		log.Fatalf("ProcessSource failed: %v", err)
 	}

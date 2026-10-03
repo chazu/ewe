@@ -10,6 +10,16 @@ The library is public so other Go projects can embed it. Existing callers should
 
 The proposed language example is in [`lang-examples/first-milestone.ewe`](lang-examples/first-milestone.ewe). It is illustrative; the language runtime is not implemented yet.
 
+The initial language parser is implemented in [`internal/parser`](internal/parser), with an AST in [`internal/syntax`](internal/syntax). It parses the milestone example and delegates CUE values and constraints to CUE's public parser APIs. Parsing does not load modules or evaluate queries.
+
+[`internal/resolve`](internal/resolve) loads ordinary CUE modules, resolves objects and goals, checks protocol interfaces, and retains incomplete CUE descriptions. Check the milestone with:
+
+```sh
+go run ./cmd/ewe check lang-examples/first-milestone.ewe
+```
+
+The checker validates the program without evaluating its queries. Both parsing and resolution use only public CUE APIs.
+
 ## Install
 
 ```

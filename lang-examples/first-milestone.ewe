@@ -1,7 +1,8 @@
 // First milestone: recursive reasoning over an immutable CUE inventory.
 //
-// DESIGN EXAMPLE, not executable by today's ewe. The companion parser,
-// query engine, refine operation, and query options below are proposed syntax.
+// DESIGN EXAMPLE: ewe check parses this syntax, loads CUE modules, resolves
+// names and protocol interfaces, and validates query options. The query engine
+// and constraint operations are not implemented yet; queries are not executed.
 // The adjacent cue.mod/ and infra/ form an ordinary CUE module.
 //
 // Contract illustrated here:

@@ -8,7 +8,7 @@ Ewe is developing a companion language for relational reasoning over CUE types a
 
 The library is public so other Go projects can embed it. Existing callers should change their import from `github.com/chazu/ewe` to `github.com/chazu/ewe/pkg/cuefunc` and use the `cuefunc` package name; exported API names and execution behavior are preserved.
 
-The proposed language example is in [`lang-examples/first-milestone.ewe`](lang-examples/first-milestone.ewe). It is illustrative; the language runtime is not implemented yet.
+The first language milestone is implemented in [`lang-examples/first-milestone.ewe`](lang-examples/first-milestone.ewe): recursive queries over CUE descriptions, separate evidence and proposal queries, partial answers, explanations, and bounded execution.
 
 The initial language parser is implemented in [`internal/parser`](internal/parser), with an AST in [`internal/syntax`](internal/syntax). It parses the milestone example and delegates CUE values and constraints to CUE's public parser APIs. Parsing does not load modules or evaluate queries.
 
@@ -19,6 +19,15 @@ go run ./cmd/ewe check lang-examples/first-milestone.ewe
 ```
 
 The checker validates the program without evaluating its queries. Both parsing and resolution use only public CUE APIs.
+
+Run the queries with the evaluator in [`internal/engine`](internal/engine):
+
+```sh
+go build -o /tmp/ewe ./cmd/ewe
+/tmp/ewe run lang-examples/first-milestone.ewe
+```
+
+Use `run --explain` for supporting graphs or `run --json` for structured results with CUE syntax preserved. The first five milestone queries complete; the sixth intentionally reports an incomplete search because its work limit is one. An incomplete run exits with status `3`. Evaluation uses only public CUE APIs and runs in a supervised process for hard deadlines and cancellation.
 
 ## Install
 

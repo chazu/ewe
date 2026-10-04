@@ -63,7 +63,8 @@ func (r *resolver) query(declaration *syntax.Query) (*Query, error) {
 			return nil, err
 		}
 		schema := r.program.Context.CompileString(`#Options: {
-    work_limit?: int & >=0
+    work_limit?: int & >=0 & <=9223372036854775807
+    time_limit_ms?: int & >0 & <=9223372036854
     explain?: bool
 }`).LookupPath(cue.MakePath(cue.Def("#Options")))
 		options := schema.Unify(value)

@@ -28,7 +28,7 @@ func TestCheckErrors(t *testing.T) {
 		message string
 	}{
 		{nil, 2, "usage: ewe check"},
-		{[]string{"run", filename}, 2, "usage: ewe check"},
+		{[]string{"unknown-command", filename}, 2, "usage: ewe check"},
 		{[]string{"check", filepath.Join(dir, "missing.ewe")}, 1, "missing.ewe"},
 		{[]string{"check", filename}, 1, "invalid.ewe:1:5: unknown object unknown"},
 	}

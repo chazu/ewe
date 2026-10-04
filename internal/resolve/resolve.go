@@ -51,6 +51,7 @@ func Resolve(file *syntax.File, config *load.Config) (*Program, error) {
 		return nil, err
 	}
 	r.env = env
+	p.environment = env
 	// Bind all signatures before any clauses or queries, allowing forward
 	// references and recursive relationships between objects.
 	for _, protocol := range r.protocols {

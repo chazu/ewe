@@ -6,6 +6,9 @@ import (
 	"fmt"
 
 	"cuelang.org/go/cue"
+	"cuelang.org/go/cue/ast"
+	"cuelang.org/go/cue/build"
+	"cuelang.org/go/cue/token"
 	"github.com/chazu/ewe/internal/syntax"
 )
 
@@ -19,6 +22,40 @@ type Program struct {
 	Objects     map[string]*Object
 	Queries     []*Query
 	Expressions map[*syntax.CUEExpr]cue.Value
+	environment *environment
+}
+
+// Compile instantiates an expression in a CUE parameter scope using the loaded
+// import snapshot. It performs no I/O and does not alter Expressions or Syntax.
+// Like CUE's Context, a Program must be used by one evaluator at a time.
+func (p *Program) Compile(expr *syntax.CUEExpr, scope cue.Value) (cue.Value, error) {
+	return p.environment.compile(expr.Text, scope, expr, []piece{{length: len(expr.Text), span: expr.Span}})
+}
+
+// BuildDescription rebuilds self-contained exported CUE syntax using the same
+// import snapshot. Exported CUE ASTs may retain imports even when inlining was
+// requested, so Context.BuildFile alone is insufficient for these descriptions.
+func (p *Program) BuildDescription(node ast.Node) (cue.Value, error) {
+	var file *ast.File
+	switch node := node.(type) {
+	case *ast.File:
+		file = node
+	case ast.Expr:
+		file = &ast.File{Decls: []ast.Decl{&ast.EmbedDecl{Expr: node}}}
+	default:
+		return cue.Value{}, fmt.Errorf("unsupported CUE description %T", node)
+	}
+	instance := p.environment.base.Context().NewInstance(p.environment.dir, func(_ token.Pos, path string) *build.Instance {
+		return p.environment.base.LookupImport(path)
+	})
+	if err := instance.AddSyntax(file); err != nil {
+		return cue.Value{}, err
+	}
+	if err := instance.Complete(); err != nil {
+		return cue.Value{}, err
+	}
+	value := p.Context.BuildInstance(instance)
+	return value, value.Validate()
 }
 
 type Protocol struct {

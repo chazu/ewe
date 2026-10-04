@@ -14,7 +14,7 @@ Object parameters resolve either to an Ewe protocol or to CUE constraints. Proto
 
 Logical variables share identity within one clause or query and have separate identities in other clauses and queries. `entails` and `refine` are recognized as builtins with arities two and three; their logic is not evaluated. Asserted facts are checked for compatibility with their relation's domain while their original descriptions are retained. Compatibility does not become observational evidence. Constraint conflicts during future search remain the query engine's responsibility.
 
-Query options currently accept concrete `work_limit` (a nonnegative integer) and `explain` (a boolean). Unknown fields and invalid options are rejected. This validates configuration only: no evaluation budget or query execution is implemented yet.
+Query options accept concrete `work_limit` (a nonnegative 64-bit integer), `time_limit_ms` (a positive duration in milliseconds), and `explain` (a boolean). Unknown fields, overflow, and invalid options are rejected. Resolution validates this configuration; [`internal/engine`](../engine) enforces it during execution.
 
 `Program` retains resolved goals, receiver and constructor bindings, clause-scoped variables, and compiled CUE descriptions. All CUE values belong to one context. Treat a successfully resolved program as read-only. Compiler diagnostics map generated CUE expression positions back to the original Ewe file; underlying CUE errors retain schema-file locations through `Error.Unwrap`.
 
@@ -25,3 +25,5 @@ go run ./cmd/ewe check lang-examples/first-milestone.ewe
 ```
 
 This checks syntax, loads schemas, and resolves the program. It does not evaluate the six queries. Run `go test ./internal/resolve ./cmd/ewe` for module, conformance, source mapping, and checker acceptance tests.
+
+The evaluator uses `Program.Compile` to instantiate descriptions in actual parameter scopes and `Program.BuildDescription` to materialize public exported CUE ASTs. Both use the already-loaded import graph rather than the filesystem, preserving the resolution snapshot throughout execution.

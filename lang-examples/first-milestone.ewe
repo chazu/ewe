@@ -1,8 +1,11 @@
 // First milestone: recursive reasoning over an immutable CUE inventory.
 //
-// DESIGN EXAMPLE: ewe check parses this syntax, loads CUE modules, resolves
-// names and protocol interfaces, and validates query options. The query engine
-// and constraint operations are not implemented yet; queries are not executed.
+// EXECUTABLE MILESTONE: ewe check validates this program; ewe run evaluates
+// its six queries. Queries 1-5 complete; query 6 intentionally reports an
+// incomplete search and makes the run exit with status 3.
+// Build: go build -o /tmp/ewe ./cmd/ewe
+// Run:   /tmp/ewe run lang-examples/first-milestone.ewe
+// Use run --explain for proof graphs, or run --json for structured results.
 // The adjacent cue.mod/ and infra/ form an ordinary CUE module.
 //
 // Contract illustrated here:

@@ -14,6 +14,7 @@ import (
 	cueerrors "cuelang.org/go/cue/errors"
 	"cuelang.org/go/cue/load"
 	cueparser "cuelang.org/go/cue/parser"
+	"cuelang.org/go/cue/token"
 	"github.com/chazu/ewe/internal/syntax"
 )
 
@@ -134,7 +135,9 @@ func (e *environment) compile(text string, scope cue.Value, anchor syntax.Node, 
 	if err != nil {
 		return cue.Value{}, cueDiagnostic(e.program.Syntax, anchor, err, filename, prefix.Len(), pieces, "CUE expression")
 	}
-	instance := e.base.Context().NewInstance(e.dir, nil)
+	instance := e.base.Context().NewInstance(e.dir, func(_ token.Pos, path string) *build.Instance {
+		return e.base.LookupImport(path)
+	})
 	if err := instance.AddSyntax(f); err != nil {
 		return cue.Value{}, cueDiagnostic(e.program.Syntax, anchor, err, filename, prefix.Len(), pieces, "CUE expression")
 	}

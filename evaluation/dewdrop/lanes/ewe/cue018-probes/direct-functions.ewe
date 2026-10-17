@@ -1,0 +1,8 @@
+object example {
+    public relation balance(value: _)
+    balance(cue {
+        subtract: func(input: number, output: number) -> number: input - output
+        result: subtract(100, 90)
+    })
+}
+ask example.balance(?value)

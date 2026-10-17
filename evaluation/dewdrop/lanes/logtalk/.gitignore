@@ -1,0 +1,5 @@
+.cache/
+.lgt_tmp/
+__pycache__/
+*.pl
+!main.pl

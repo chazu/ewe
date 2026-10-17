@@ -1,0 +1,322 @@
+{
+  "_provenance": {"capture_sha256": "977838ccaa37a5555bf759512b049ed208cbe7ff7e0b8df9a1448f029e941a73", "description": "A dead binding conserves zero power but violates required active output", "synthetic_variant": true},
+  "assemblies": [
+    {"id": "pump", "runtime_nested": false, "schema": "std_centrifugal_pump"}
+  ],
+  "candidates": [
+    {"actual": "{pressure: number & >=100000}", "id": "partial", "required": "{pressure: >=200000}"},
+    {"actual": "{pressure: 250000}", "id": "known", "required": "{pressure: >=200000}"},
+    {"actual": "{pressure: 150000}", "id": "conflict", "required": "{pressure: >=200000}"},
+    {"actual": "{mode: *\"dev\" | \"production\"}", "id": "default_is_not_evidence", "required": "{mode: \"production\"}"}
+  ],
+  "complete": {"roles": true},
+  "dependencies": [
+    {"from": "main_power_bus", "kind": "power", "to": "main_battery"},
+    {"from": "cabin_heater", "kind": "power", "to": "main_power_bus"},
+    {"from": "avionics_load", "kind": "power", "to": "main_power_bus"},
+    {"from": "pump_motor_a", "kind": "power", "to": "main_power_bus"},
+    {"from": "loop_pump_a", "kind": "drive", "to": "pump_motor_a"},
+    {"from": "pump_motor_b", "kind": "power", "to": "main_power_bus"},
+    {"from": "loop_pump_b", "kind": "drive", "to": "pump_motor_b"}
+  ],
+  "dependency_queries": [
+    {"id": "pumps", "left": "loop_pump_a", "right": "loop_pump_b"}
+  ],
+  "failure_queries": [
+    {
+      "id": "seizure",
+      "mechanism": "shaft_seize",
+      "override": false,
+      "override_roles": [],
+      "schema": "std_centrifugal_pump",
+      "subject": "pump"
+    }
+  ],
+  "id": "allzero_converter",
+  "observations": [],
+  "requirements": [
+    {"id": "pump_bearings", "minimum": 2, "schema": "std_centrifugal_pump", "subject": "pump", "type": "bearing"}
+  ],
+  "schemas": [
+    {
+      "failures": [
+        {
+          "mechanism": "flow_drop",
+          "roles": ["impeller", "motor"]
+        },
+        {
+          "mechanism": "motor_burnout",
+          "roles": ["motor"]
+        },
+        {
+          "mechanism": "seal_leak",
+          "roles": ["seal_primary", "housing"]
+        },
+        {
+          "mechanism": "shaft_seize",
+          "roles": ["bearing_front", "bearing_rear", "shaft"]
+        },
+        {
+          "mechanism": "wear_out",
+          "roles": ["bearing_front", "bearing_rear", "seal_primary"]
+        }
+      ],
+      "id": "std_centrifugal_pump",
+      "roles": [
+        {"id": "motor", "quantity": 1, "type": "electric_motor"},
+        {"id": "shaft", "quantity": 1, "type": "shaft"},
+        {"id": "bearing_front", "quantity": 1, "type": "bearing"},
+        {"id": "bearing_rear", "quantity": 1, "type": "bearing"},
+        {"id": "seal_primary", "quantity": 1, "type": "seal"},
+        {"id": "impeller", "quantity": 1, "type": "impeller"},
+        {"id": "housing", "quantity": 1, "type": "pressure_vessel"}
+      ]
+    },
+    {
+      "failures": [
+        {
+          "mechanism": "bearing_failure",
+          "roles": ["bearing_front", "bearing_rear"]
+        },
+        {
+          "mechanism": "controller_failure",
+          "roles": ["controller_board", "power_mosfets"]
+        },
+        {
+          "mechanism": "flow_blockage",
+          "roles": ["impeller", "pump_housing"]
+        },
+        {
+          "mechanism": "impeller_erosion",
+          "roles": ["impeller"]
+        },
+        {
+          "mechanism": "magnetic_coupling_degradation",
+          "roles": ["outer_magnet_ring", "inner_magnet_ring", "containment_shell"]
+        },
+        {
+          "mechanism": "motor_burnout",
+          "roles": ["stator", "winding_insulation"]
+        },
+        {
+          "mechanism": "pump_bearing_wear",
+          "roles": ["bearing_front", "bearing_rear"]
+        },
+        {
+          "mechanism": "seal_degradation",
+          "roles": ["containment_shell"]
+        },
+        {
+          "mechanism": "shaft_seize",
+          "roles": ["bearing_front", "bearing_rear", "shaft"]
+        }
+      ],
+      "id": "std_coolant_pump",
+      "roles": [
+        {"id": "stator", "quantity": 1, "type": "stator"},
+        {"id": "winding_insulation", "quantity": 1, "type": "winding_insulation"},
+        {"id": "rotor_magnets", "quantity": 1, "type": "rotor"},
+        {"id": "outer_magnet_ring", "quantity": 1, "type": "rotor"},
+        {"id": "inner_magnet_ring", "quantity": 1, "type": "rotor"},
+        {"id": "containment_shell", "quantity": 1, "type": "housing"},
+        {"id": "impeller", "quantity": 1, "type": "impeller"},
+        {"id": "bearing_front", "quantity": 1, "type": "bearing"},
+        {"id": "bearing_rear", "quantity": 1, "type": "bearing"},
+        {"id": "shaft", "quantity": 1, "type": "shaft"},
+        {"id": "pump_housing", "quantity": 1, "type": "pressure_vessel"},
+        {"id": "controller_board", "quantity": 1, "type": "pcb"},
+        {"id": "power_mosfets", "quantity": 6, "type": "semiconductor"}
+      ]
+    },
+    {
+      "failures": [
+        {
+          "mechanism": "bearing_failure",
+          "roles": ["bearing_drive_end", "bearing_non_drive_end"]
+        },
+        {
+          "mechanism": "insulation_breakdown",
+          "roles": ["winding_insulation"]
+        },
+        {
+          "mechanism": "motor_burnout",
+          "roles": ["stator", "winding_insulation"]
+        },
+        {
+          "mechanism": "shaft_seize",
+          "roles": ["bearing_drive_end", "bearing_non_drive_end", "shaft"]
+        },
+        {
+          "mechanism": "thermal_destruction",
+          "roles": ["winding_insulation"]
+        },
+        {
+          "mechanism": "thermal_fatigue",
+          "roles": ["rotor", "stator", "winding_insulation"]
+        },
+        {
+          "mechanism": "winding_short",
+          "roles": ["stator", "winding_insulation"]
+        }
+      ],
+      "id": "std_electric_motor",
+      "roles": [
+        {"id": "stator", "quantity": 1, "type": "stator"},
+        {"id": "winding_insulation", "quantity": 1, "type": "winding_insulation"},
+        {"id": "rotor", "quantity": 1, "type": "rotor"},
+        {"id": "bearing_drive_end", "quantity": 1, "type": "bearing"},
+        {"id": "bearing_non_drive_end", "quantity": 1, "type": "bearing"},
+        {"id": "shaft", "quantity": 1, "type": "shaft"},
+        {"id": "housing", "quantity": 1, "type": "housing"}
+      ]
+    },
+    {
+      "failures": [
+        {
+          "mechanism": "actuator_failure",
+          "roles": ["actuator_motor", "gearbox"]
+        },
+        {
+          "mechanism": "actuator_motor_failure",
+          "roles": ["actuator_motor"]
+        },
+        {
+          "mechanism": "cable_harness_failure",
+          "roles": ["cable_harness", "controller_board"]
+        },
+        {
+          "mechanism": "gearbox_wear",
+          "roles": ["gearbox"]
+        },
+        {
+          "mechanism": "internal_bypass_leak",
+          "roles": ["seat_primary", "seat_secondary", "ball_or_plug"]
+        },
+        {
+          "mechanism": "position_feedback_failure",
+          "roles": ["position_sensor", "controller_board"]
+        },
+        {
+          "mechanism": "seat_erosion",
+          "roles": ["seat_primary", "seat_secondary", "ball_or_plug"]
+        },
+        {
+          "mechanism": "seat_wear",
+          "roles": ["seat_primary", "seat_secondary"]
+        },
+        {
+          "mechanism": "stem_binding",
+          "roles": ["stem", "stem_seal"]
+        },
+        {
+          "mechanism": "stem_seal_leak",
+          "roles": ["stem_seal", "stem"]
+        },
+        {
+          "mechanism": "stuck_valve",
+          "roles": ["ball_or_plug", "seat_primary", "seat_secondary", "stem"]
+        }
+      ],
+      "id": "std_three_way_valve",
+      "roles": [
+        {"id": "valve_body", "quantity": 1, "type": "housing"},
+        {"id": "ball_or_plug", "quantity": 1, "type": "rotor"},
+        {"id": "seat_primary", "quantity": 1, "type": "seal"},
+        {"id": "seat_secondary", "quantity": 1, "type": "seal"},
+        {"id": "stem", "quantity": 1, "type": "shaft"},
+        {"id": "stem_seal", "quantity": 1, "type": "seal"},
+        {"id": "actuator_motor", "quantity": 1, "type": "electric_motor"},
+        {"id": "gearbox", "quantity": 1, "type": "bearing"},
+        {"id": "position_sensor", "quantity": 1, "type": "pcb"},
+        {"id": "controller_board", "quantity": 1, "type": "pcb"},
+        {"id": "cable_harness", "quantity": 1, "type": "pcb"}
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "converter_normal",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 260, "min": 200},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 1.1},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 1.2000000000000002}
+      ],
+      "tolerance_w": 0.001
+    },
+    {
+      "id": "converter_unpowered",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 1e-06, "min": -1e-06},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 2.3000000000000003},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 2.4000000000000004}
+      ],
+      "tolerance_w": 0.001
+    },
+    {
+      "id": "converter_recovered",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 260, "min": 200},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 3.5},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 3.6}
+      ],
+      "tolerance_w": 0.001
+    },
+    {
+      "id": "converter_disabled",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 1e-06, "min": -1e-06},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 4.7},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 4.800000000000001}
+      ],
+      "tolerance_w": 0.001
+    },
+    {
+      "id": "converter_failed",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 1e-06, "min": -1e-06},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 5.9},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 6}
+      ],
+      "tolerance_w": 0.001
+    },
+    {
+      "id": "converter_restored",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 260, "min": 200},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 7.1000000000000005},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 7.2}
+      ],
+      "tolerance_w": 0.001
+    },
+    {
+      "id": "converter_light_load",
+      "kind": "synthetic_allzero_mutant",
+      "output_bounds": {"max": 4, "min": 1},
+      "samples": [
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 8.3},
+        {"input_w": 0, "loss_w": 0, "output_w": 0, "stored_delta_w": 0, "time": 8.4}
+      ],
+      "tolerance_w": 0.001
+    }
+  ],
+  "types": [
+    {"id": "bearing", "schema": ""},
+    {"id": "electric_motor", "schema": "std_electric_motor"},
+    {"id": "housing", "schema": ""},
+    {"id": "impeller", "schema": ""},
+    {"id": "pcb", "schema": ""},
+    {"id": "pressure_vessel", "schema": ""},
+    {"id": "rotor", "schema": ""},
+    {"id": "seal", "schema": ""},
+    {"id": "semiconductor", "schema": ""},
+    {"id": "shaft", "schema": ""},
+    {"id": "stator", "schema": ""},
+    {"id": "winding_insulation", "schema": ""}
+  ]
+}

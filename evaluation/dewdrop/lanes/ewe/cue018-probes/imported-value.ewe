@@ -1,0 +1,11 @@
+use cue "dewdrop.example/evaluation/physics" as physics
+object example {
+    public relation balance(value: _)
+    public relation established()
+    balance(physics.#Subtract(100, 90))
+    established() if {
+        balance(?value)
+        entails(?value, 10)
+    }
+}
+ask example.balance(?value)

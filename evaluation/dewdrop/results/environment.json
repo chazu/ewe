@@ -1,0 +1,35 @@
+{
+  "go": "go version go1.26.2 darwin/arm64",
+  "swi_prolog": "SWI-Prolog version 10.0.2 for arm64-darwin",
+  "cue_rc": "cue version v0.18.0-rc.1",
+  "baseline_cue": "v0.16.1",
+  "logtalk": "3.102.0",
+  "ewe_baseline_revision": "b0d9137",
+  "branch": "eval/dewdrop-four-systems",
+  "verification": [
+    {
+      "command": "go test ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 evaluation/dewdrop/tools/test_harness.py",
+      "exit_code": 0
+    },
+    {
+      "command": "swipl -q -s evaluation/dewdrop/lanes/prolog/tests.pl -g run_tests -t halt",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 evaluation/dewdrop/lanes/logtalk/test.py",
+      "exit_code": 0
+    },
+    {
+      "command": "go test ./internal/dewdrop/simulation -run Test(DCDCConverter|ConverterInputLoad|Rectifier|DurableFailure) -count=1 [cwd=tartan]",
+      "exit_code": 0
+    },
+    {
+      "command": "go test ./internal/dewdrop/testharness/runner -run TestTrajectoryGoldens -count=1 [cwd=tartan]",
+      "exit_code": 0
+    }
+  ]
+}

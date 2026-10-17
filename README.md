@@ -2,6 +2,8 @@
 
 Ewe is developing a companion language for relational reasoning over CUE types and values. Its existing CUE custom function execution library for Go lives in [`pkg/cuefunc`](pkg/cuefunc).
 
+The [Dewdrop evaluation plan](docs/design/dewdrop-evaluation.md) compares CUE 0.18, Ewe, Prolog, and Logtalk for component authoring, latent anatomy, discrepancy deltas, and simulation validation. The [runnable comparison and results](evaluation/dewdrop/README.md) exercise shared fixtures without committing to further language development.
+
 ## Overview
 
 `cuefunc` lets you define Go functions, reference them in CUE files, and execute the CUE with those functions resolved to concrete values. Function calls in CUE are declared as structured data (`op.#Func & { args: [...] }`), and `cuefunc` rewrites them to `{ args: [...], result: <value> }` via pure AST rewriting. No CUE internal APIs are used -- only the stable public surface (`cue/ast`, `cue/parser`, `cue/format`, `cue/cuecontext`).

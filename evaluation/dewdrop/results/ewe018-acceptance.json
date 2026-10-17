@@ -1,0 +1,174 @@
+{
+  "contract": "v1.1",
+  "results": [
+    {
+      "lane": "ewe",
+      "case": "real_catalog",
+      "passed": true,
+      "seconds": 0.690996,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "inspected",
+      "passed": true,
+      "seconds": 0.631498,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "missing_bearing",
+      "passed": true,
+      "seconds": 0.685278,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "ewe",
+      "case": "unknown_bearing",
+      "passed": true,
+      "seconds": 0.743921,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "ewe",
+      "case": "duplicate_role",
+      "passed": true,
+      "seconds": 0.672511,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "invalid_quantity",
+      "passed": true,
+      "seconds": 0.676602,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "bad_candidate",
+      "passed": true,
+      "seconds": 0.626024,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "ewe",
+      "case": "schema_cycle",
+      "passed": true,
+      "seconds": 0.628269,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 132
+    },
+    {
+      "lane": "ewe",
+      "case": "profile_override",
+      "passed": true,
+      "seconds": 0.516626,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "ewe",
+      "case": "bad_override",
+      "passed": true,
+      "seconds": 0.543923,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "ewe",
+      "case": "missing_mapping",
+      "passed": true,
+      "seconds": 0.602437,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "independent_power",
+      "passed": true,
+      "seconds": 0.618172,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "adjacency_only",
+      "passed": true,
+      "seconds": 0.636328,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "power_imbalance",
+      "passed": true,
+      "seconds": 0.680598,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "allzero_converter",
+      "passed": true,
+      "seconds": 0.797032,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "empty_trace",
+      "passed": true,
+      "seconds": 0.633916,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "second_family",
+      "passed": true,
+      "seconds": 0.664376,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 133
+    }
+  ],
+  "timing_note": "Single acceptance runs, not a controlled performance benchmark. Compilation/setup excluded.",
+  "malformed": [
+    {
+      "lane": "ewe",
+      "case": "missing_schemas",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "ewe",
+      "case": "nonfinite",
+      "passed": true,
+      "exit_code": 1
+    }
+  ],
+  "passed": true
+}

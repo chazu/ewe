@@ -1,0 +1,670 @@
+{
+  "contract": "v1.1",
+  "manifest_sha256": "dd45570dadbf2c3653f1c095ff3c52448fe7863c00e22161526915357a4f54ce",
+  "results": [
+    {
+      "lane": "cue",
+      "case": "real_catalog",
+      "passed": true,
+      "seconds": 0.096774,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "real_catalog",
+      "passed": true,
+      "seconds": 0.422727,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "real_catalog",
+      "passed": true,
+      "seconds": 0.063046,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "real_catalog",
+      "passed": true,
+      "seconds": 0.254653,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "inspected",
+      "passed": true,
+      "seconds": 0.091305,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "inspected",
+      "passed": true,
+      "seconds": 0.393138,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "inspected",
+      "passed": true,
+      "seconds": 0.064283,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "inspected",
+      "passed": true,
+      "seconds": 0.252463,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "missing_bearing",
+      "passed": true,
+      "seconds": 0.091076,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "ewe",
+      "case": "missing_bearing",
+      "passed": true,
+      "seconds": 0.379465,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "prolog",
+      "case": "missing_bearing",
+      "passed": true,
+      "seconds": 0.063048,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "logtalk",
+      "case": "missing_bearing",
+      "passed": true,
+      "seconds": 0.248966,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "cue",
+      "case": "unknown_bearing",
+      "passed": true,
+      "seconds": 0.090614,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "ewe",
+      "case": "unknown_bearing",
+      "passed": true,
+      "seconds": 0.380746,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "prolog",
+      "case": "unknown_bearing",
+      "passed": true,
+      "seconds": 0.06243,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "logtalk",
+      "case": "unknown_bearing",
+      "passed": true,
+      "seconds": 0.248882,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 129
+    },
+    {
+      "lane": "cue",
+      "case": "duplicate_role",
+      "passed": true,
+      "seconds": 0.090126,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "duplicate_role",
+      "passed": true,
+      "seconds": 0.38775,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "duplicate_role",
+      "passed": true,
+      "seconds": 0.062858,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "duplicate_role",
+      "passed": true,
+      "seconds": 0.247718,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "invalid_quantity",
+      "passed": true,
+      "seconds": 0.092652,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "invalid_quantity",
+      "passed": true,
+      "seconds": 0.38811,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "invalid_quantity",
+      "passed": true,
+      "seconds": 0.063757,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "invalid_quantity",
+      "passed": true,
+      "seconds": 0.248157,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "bad_candidate",
+      "passed": true,
+      "seconds": 0.092607,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "ewe",
+      "case": "bad_candidate",
+      "passed": true,
+      "seconds": 0.395467,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "prolog",
+      "case": "bad_candidate",
+      "passed": true,
+      "seconds": 0.062194,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "logtalk",
+      "case": "bad_candidate",
+      "passed": true,
+      "seconds": 0.251131,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "cue",
+      "case": "schema_cycle",
+      "passed": true,
+      "seconds": 0.096639,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 132
+    },
+    {
+      "lane": "ewe",
+      "case": "schema_cycle",
+      "passed": true,
+      "seconds": 0.430426,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 132
+    },
+    {
+      "lane": "prolog",
+      "case": "schema_cycle",
+      "passed": true,
+      "seconds": 0.065988,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 132
+    },
+    {
+      "lane": "logtalk",
+      "case": "schema_cycle",
+      "passed": true,
+      "seconds": 0.250248,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 132
+    },
+    {
+      "lane": "cue",
+      "case": "profile_override",
+      "passed": true,
+      "seconds": 0.089878,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "ewe",
+      "case": "profile_override",
+      "passed": true,
+      "seconds": 0.324432,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "prolog",
+      "case": "profile_override",
+      "passed": true,
+      "seconds": 0.062596,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "logtalk",
+      "case": "profile_override",
+      "passed": true,
+      "seconds": 0.247288,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "cue",
+      "case": "bad_override",
+      "passed": true,
+      "seconds": 0.091215,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "ewe",
+      "case": "bad_override",
+      "passed": true,
+      "seconds": 0.322459,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "prolog",
+      "case": "bad_override",
+      "passed": true,
+      "seconds": 0.063561,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "logtalk",
+      "case": "bad_override",
+      "passed": true,
+      "seconds": 0.250133,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 131
+    },
+    {
+      "lane": "cue",
+      "case": "missing_mapping",
+      "passed": true,
+      "seconds": 0.092079,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "missing_mapping",
+      "passed": true,
+      "seconds": 0.373399,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "missing_mapping",
+      "passed": true,
+      "seconds": 0.063944,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "missing_mapping",
+      "passed": true,
+      "seconds": 0.250457,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "independent_power",
+      "passed": true,
+      "seconds": 0.090443,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "independent_power",
+      "passed": true,
+      "seconds": 0.38266,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "independent_power",
+      "passed": true,
+      "seconds": 0.063412,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "independent_power",
+      "passed": true,
+      "seconds": 0.248646,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "adjacency_only",
+      "passed": true,
+      "seconds": 0.090772,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "adjacency_only",
+      "passed": true,
+      "seconds": 0.389321,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "adjacency_only",
+      "passed": true,
+      "seconds": 0.062219,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "adjacency_only",
+      "passed": true,
+      "seconds": 0.247971,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "power_imbalance",
+      "passed": true,
+      "seconds": 0.090443,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "power_imbalance",
+      "passed": true,
+      "seconds": 0.391091,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "power_imbalance",
+      "passed": true,
+      "seconds": 0.062725,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "power_imbalance",
+      "passed": true,
+      "seconds": 0.246981,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "allzero_converter",
+      "passed": true,
+      "seconds": 0.092157,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "allzero_converter",
+      "passed": true,
+      "seconds": 0.383522,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "allzero_converter",
+      "passed": true,
+      "seconds": 0.062981,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "allzero_converter",
+      "passed": true,
+      "seconds": 0.250232,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "empty_trace",
+      "passed": true,
+      "seconds": 0.092423,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "ewe",
+      "case": "empty_trace",
+      "passed": true,
+      "seconds": 0.380068,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "prolog",
+      "case": "empty_trace",
+      "passed": true,
+      "seconds": 0.063183,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "logtalk",
+      "case": "empty_trace",
+      "passed": true,
+      "seconds": 0.248466,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 130
+    },
+    {
+      "lane": "cue",
+      "case": "second_family",
+      "passed": true,
+      "seconds": 0.090814,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 133
+    },
+    {
+      "lane": "ewe",
+      "case": "second_family",
+      "passed": true,
+      "seconds": 0.390748,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 133
+    },
+    {
+      "lane": "prolog",
+      "case": "second_family",
+      "passed": true,
+      "seconds": 0.062918,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 133
+    },
+    {
+      "lane": "logtalk",
+      "case": "second_family",
+      "passed": true,
+      "seconds": 0.260019,
+      "exit_code": 0,
+      "errors": [],
+      "checks": 133
+    }
+  ],
+  "timing_note": "Single acceptance runs, not a controlled performance benchmark. Compilation/setup excluded.",
+  "malformed": [
+    {
+      "lane": "cue",
+      "case": "missing_schemas",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "ewe",
+      "case": "missing_schemas",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "prolog",
+      "case": "missing_schemas",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "logtalk",
+      "case": "missing_schemas",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "cue",
+      "case": "nonfinite",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "ewe",
+      "case": "nonfinite",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "prolog",
+      "case": "nonfinite",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "lane": "logtalk",
+      "case": "nonfinite",
+      "passed": true,
+      "exit_code": 1
+    }
+  ],
+  "passed": true
+}

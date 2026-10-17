@@ -1,0 +1,104 @@
+// Immutable facts are inserted here by run.py. All recursive joins run in Ewe.
+object snapshot {
+    relation role(schema: string, role: string, type: string, quantity: int)
+    relation type_schema(type: string, schema: string)
+    relation failure(schema: string, mechanism: string, role: string)
+    relation default_query(id: string, schema: string, mechanism: string)
+    relation override_candidate(id: string, role: string)
+    relation observation(subject: string, role: string, status: string)
+    relation dependency(source: string, target: string, kind: string)
+    relation dependency_query(id: string, left: string, right: string)
+    relation sample(trace: string, sample: int, value: _)
+    relation tolerance(trace: string, requirement: _)
+    relation output_requirement(trace: string, requirement: _)
+    relation candidate(id: string, actual: _, required: _)
+
+    public relation descendants(schema: string, type: string)
+    public relation nested(schema: string, target: string)
+    public relation shared(query: string, dependency: string)
+    public relation candidates(query: string, role: string)
+    public relation confirmed(subject: string, role: string)
+    public relation positive_quantity(schema: string, role: string, quantity: int)
+    public relation existing_role(schema: string, role: string)
+    public relation balanced(trace: string, sample: int)
+    public relation compatible(id: string, residual: _)
+    public relation established(id: string)
+    public relation bounded_output(trace: string, sample: int)
+
+    relation child_schema(schema: string, target: string)
+    relation edge(source: string, target: string)
+    relation reachable(source: string, target: string)
+
+    child_schema(?schema, ?target) if {
+        role(?schema, ?role, ?type, ?quantity)
+        type_schema(?type, ?target)
+    }
+    descendants(?schema, ?type) if {
+        role(?schema, ?role, ?type, ?quantity)
+    }
+    descendants(?schema, ?type) if {
+        child_schema(?schema, ?child)
+        descendants(?child, ?type)
+    }
+    nested(?schema, ?target) if { child_schema(?schema, ?target) }
+    nested(?schema, ?target) if {
+        child_schema(?schema, ?child)
+        nested(?child, ?target)
+    }
+    edge(?source, ?target) if { dependency(?source, ?target, "power") }
+    edge(?source, ?target) if { dependency(?source, ?target, "drive") }
+    edge(?source, ?target) if { dependency(?source, ?target, "fluid") }
+    reachable(?source, ?target) if { edge(?source, ?target) }
+    reachable(?source, ?target) if {
+        edge(?source, ?next)
+        reachable(?next, ?target)
+    }
+    shared(?query, ?dependency) if {
+        dependency_query(?query, ?left, ?right)
+        reachable(?left, ?dependency)
+        reachable(?right, ?dependency)
+    }
+    candidates(?query, ?role) if { override_candidate(?query, ?role) }
+    candidates(?query, ?role) if {
+        default_query(?query, ?schema, ?mechanism)
+        failure(?schema, ?mechanism, ?role)
+    }
+    confirmed(?subject, ?role) if { observation(?subject, ?role, "failed") }
+    positive_quantity(?schema, ?role, ?quantity) if {
+        role(?schema, ?role, ?type, ?quantity)
+        entails(?quantity, >0)
+    }
+    existing_role(?schema, ?role) if { role(?schema, ?role, ?type, ?quantity) }
+    balanced(?trace, ?sample) if {
+        sample(?trace, ?sample, ?value)
+        tolerance(?trace, ?requirement)
+        entails(?value, ?requirement)
+    }
+    bounded_output(?trace, ?sample) if {
+        sample(?trace, ?sample, ?value)
+        output_requirement(?trace, ?requirement)
+        entails(?value, ?requirement)
+    }
+    compatible(?id, ?residual) if {
+        candidate(?id, ?actual, ?required)
+        refine(?actual, ?required, ?residual)
+    }
+    established(?id) if {
+        candidate(?id, ?actual, ?required)
+        entails(?actual, ?required)
+    }
+
+    // SNAPSHOT_FACTS
+}
+
+ask snapshot.descendants(?schema, ?type)
+ask snapshot.nested(?schema, ?target)
+ask snapshot.shared(?query, ?dependency)
+ask snapshot.candidates(?query, ?role)
+ask snapshot.confirmed(?subject, ?role)
+ask snapshot.positive_quantity(?schema, ?role, ?quantity)
+ask snapshot.existing_role(?schema, ?role)
+ask snapshot.balanced(?trace, ?sample)
+ask snapshot.compatible(?id, ?residual)
+ask snapshot.established(?id)
+ask snapshot.bounded_output(?trace, ?sample)

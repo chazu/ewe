@@ -1,0 +1,278 @@
+package catalog
+
+import (
+	"fmt"
+
+	"github.com/chazu/tartan/internal/dewdrop/damage"
+)
+
+// ModelID identifies a component model (reusable template).
+type ModelID = ID
+
+// Model defines a reusable template for component specifications.
+// Models provide defaults for common component configurations,
+// reducing verbosity in simulation files.
+//
+// This is the unified model type that combines simulation templates with
+// physical product specifications. It can be used to define:
+//   - Simple templates (type, manufacturer, ratings)
+//   - Full product specs (materials, wear rates, failure profiles)
+//
+// Example YAML (catalog/models/powertech_500w_motor.yaml):
+//
+//	id: powertech_500w_motor
+//	type: electric_motor_integrated
+//	manufacturer: powertech
+//	quality_tier: premium
+//	rating:
+//	  power: 500
+//	  voltage: 28
+//
+// With physical properties:
+//
+//	id: volya_m100_pump
+//	type: centrifugal_pump
+//	manufacturer: volya_industrial
+//	quality_tier: standard
+//	rating:
+//	  flow_rate: 0.002
+//	  head: 50000
+//	base_wear_rate: 0.0001
+//	base_mtbf_hours: 8000
+//	material_assignments:
+//	  - role: housing
+//	    material_id: cast_iron
+//	    exposure:
+//	      thermal: 0.6
+//	      pressure: 1.0
+//
+// Usage in simulation:
+//
+//	components:
+//	  - id: pump_motor
+//	    model: powertech_500w_motor  # reference the template
+//	    on_bus: main_bus
+//	    drives: pump
+//	    # Instance can override model defaults:
+//	    rating:
+//	      power: 750  # override power, keep other defaults
+type Model struct {
+	// ID uniquely identifies this model
+	ID ModelID `yaml:"id" json:"id"`
+
+	// DisplayName for documentation
+	DisplayName string `yaml:"display_name,omitempty" json:"display_name,omitempty"`
+
+	// Description of the model
+	Description string `yaml:"description,omitempty" json:"description,omitempty"`
+
+	// Type is the component type ID this model implements
+	Type ComponentTypeID `yaml:"type" json:"type"`
+
+	// Manufacturer is the manufacturer ID
+	Manufacturer ManufacturerID `yaml:"manufacturer,omitempty" json:"manufacturer,omitempty"`
+
+	// QualityTier affects wear rate (budget, standard, premium)
+	QualityTier string `yaml:"quality_tier,omitempty" json:"quality_tier,omitempty"`
+
+	// Rating provides default component ratings
+	Rating map[string]interface{} `yaml:"rating,omitempty" json:"rating,omitempty"`
+
+	// InitialTemperature provides default starting temperature
+	InitialTemperature float64 `yaml:"initial_temperature,omitempty" json:"initial_temperature,omitempty"`
+
+	// InitialState provides default initial state values
+	InitialState map[string]float64 `yaml:"initial_state,omitempty" json:"initial_state,omitempty"`
+
+	// DryMassKg overrides the component type's dry mass for this model (kg).
+	DryMassKg *float64 `yaml:"dry_mass_kg,omitempty" json:"dry_mass_kg,omitempty"`
+
+	// Contents names the fluid a tank model holds (a fluid id from the fluid
+	// properties table). The fluid, not the tank, carries density, heat
+	// capacity and vapor pressure (tartan-propulsion-epic-hxlv0.2).
+	Contents string `yaml:"contents,omitempty" json:"contents,omitempty"`
+
+	// HazardRates provides default hazard rates for failure mechanisms (Weibull)
+	HazardRates map[string]float64 `yaml:"hazard_rates,omitempty" json:"hazard_rates,omitempty"`
+
+	// === Physical Product Properties (optional) ===
+
+	// HullSkin describes the aggregate spherical surface treatment for hull_skin
+	// models. Logical tile count is retained for gameplay and sparse damage; it
+	// does not create one thermal node per tile.
+	HullSkin *HullSkinSpec `yaml:"hull_skin,omitempty" json:"hull_skin,omitempty"`
+
+	// SourceCoupling declares an explicit path through a hull skin for a
+	// selected heat source. It is nil for the unchanged direct-source path.
+	SourceCoupling *SourceCouplingSpec `yaml:"source_coupling,omitempty" json:"source_coupling,omitempty"`
+
+	// BaseWearRate is the intrinsic wear accumulation rate per hour
+	// before environmental factors are applied.
+	BaseWearRate float64 `yaml:"base_wear_rate,omitempty" json:"base_wear_rate,omitempty"`
+
+	// BaseMTBFHours is the mean time between failures under nominal conditions
+	BaseMTBFHours float64 `yaml:"base_mtbf_hours,omitempty" json:"base_mtbf_hours,omitempty"`
+
+	// MaterialAssignments defines which materials are used for each role
+	// in the component (e.g., housing, impeller, seals). If provided,
+	// DamageSensitivities is computed from these using the weakest-link model.
+	MaterialAssignments []MaterialAssignment `yaml:"material_assignments,omitempty" json:"material_assignments,omitempty"`
+
+	// DamageSensitivities define how environmental stresses affect this model.
+	// Can be specified directly OR computed from MaterialAssignments.
+	DamageSensitivities damage.Sensitivities `yaml:"damage_sensitivities,omitempty" json:"damage_sensitivities,omitempty"`
+
+	// FailureProfileID references the failure profile for this model.
+	// If empty, falls back to ComponentType's default.
+	FailureProfileID FailureProfileID `yaml:"failure_profile_id,omitempty" json:"failure_profile_id,omitempty"`
+
+	// LatentSchemaID references the internal structure template.
+	// If empty, falls back to ComponentType's default.
+	LatentSchemaID LatentSchemaID `yaml:"latent_schema_id,omitempty" json:"latent_schema_id,omitempty"`
+
+	// PressureBoundary is an explicit opt-in contract for retained pressure.
+	// A pressure observable alone does not imply this capability.
+	PressureBoundary *PressureBoundarySpec `yaml:"pressure_boundary,omitempty" json:"pressure_boundary,omitempty"`
+
+	// BaseCost is the base purchase price
+	BaseCost float64 `yaml:"base_cost,omitempty" json:"base_cost,omitempty"`
+}
+
+// Validate checks that the model references a valid component type and
+// provides all required ratings for that type.
+func (m *Model) Validate(c *Catalog) error {
+	if m.Type == "" {
+		return fmt.Errorf("model %s: type is required", m.ID)
+	}
+
+	ct, ok := c.GetComponentType(m.Type)
+	if !ok {
+		return fmt.Errorf("model %s: unknown component type %q", m.ID, m.Type)
+	}
+
+	// Check required ratings
+	if ct.Rating.Required != nil {
+		for _, required := range ct.Rating.Required {
+			if m.Rating == nil || m.Rating[required] == nil {
+				return fmt.Errorf("model %s: missing required rating %q for type %q", m.ID, required, m.Type)
+			}
+		}
+	}
+
+	// Check manufacturer exists (warning-level, but we return error for now)
+	if m.Manufacturer != "" {
+		if _, ok := c.GetManufacturer(m.Manufacturer); !ok {
+			// Just a warning - don't block on this
+			// Could log a warning here if we had a logger
+		}
+	}
+
+	// Validate cross-references
+	if m.FailureProfileID.Valid() {
+		if _, ok := c.GetFailureProfile(m.FailureProfileID); !ok {
+			return fmt.Errorf("model %s: unknown failure profile %q", m.ID, m.FailureProfileID)
+		}
+	}
+
+	if m.LatentSchemaID.Valid() {
+		if _, ok := c.GetLatentSchema(m.LatentSchemaID); !ok {
+			return fmt.Errorf("model %s: unknown latent schema %q", m.ID, m.LatentSchemaID)
+		}
+	}
+
+	if m.HullSkin != nil {
+		if err := m.HullSkin.Validate(c.Materials); err != nil {
+			return fmt.Errorf("model %s hull_skin: %w", m.ID, err)
+		}
+	}
+	if err := m.SourceCoupling.Validate(); err != nil {
+		return fmt.Errorf("model %s source_coupling: %w", m.ID, err)
+	}
+	if err := m.PressureBoundary.Validate(); err != nil {
+		return fmt.Errorf("model %s pressure_boundary: %w", m.ID, err)
+	}
+
+	return nil
+}
+
+// ApplyTo merges model defaults into a ComponentSpec.
+// Instance values take precedence over model defaults.
+func (m *Model) ApplyTo(spec *ComponentSpec) {
+	// Type and manufacturer - only set if instance doesn't specify
+	if spec.Type == "" {
+		spec.Type = m.Type
+	}
+	if spec.Manufacturer == "" {
+		spec.Manufacturer = m.Manufacturer
+	}
+	if spec.QualityTier == "" {
+		spec.QualityTier = m.QualityTier
+	}
+	if spec.FailureProfileID == "" {
+		spec.FailureProfileID = m.FailureProfileID
+	}
+	if spec.DryMassKg == nil && m.DryMassKg != nil {
+		mass := *m.DryMassKg
+		spec.DryMassKg = &mass
+	}
+	if spec.Contents == "" {
+		spec.Contents = m.Contents
+	}
+	if spec.HullSkin == nil && m.HullSkin != nil {
+		// Catalog models are immutable after loading/validation. Keep the shared
+		// authoring pointer here; ResolveModels compiles its immutable runtime
+		// metadata once and shares that object across all instances.
+		spec.HullSkin = m.HullSkin
+	}
+	if spec.SourceCoupling == nil {
+		spec.SourceCoupling = cloneSourceCoupling(m.SourceCoupling)
+	}
+	if spec.PressureBoundary == nil && m.PressureBoundary != nil {
+		boundary := *m.PressureBoundary
+		spec.PressureBoundary = &boundary
+	}
+	if spec.DamageSensitivities == (damage.Sensitivities{}) {
+		spec.DamageSensitivities = m.DamageSensitivities
+	}
+
+	// Initial temperature - only set if instance doesn't specify (0 means unset)
+	if spec.InitialTemperature == 0 && m.InitialTemperature != 0 {
+		spec.InitialTemperature = m.InitialTemperature
+	}
+
+	// Rating - merge maps, instance values override model
+	if m.Rating != nil {
+		if spec.Rating == nil {
+			spec.Rating = make(map[string]interface{})
+		}
+		for k, v := range m.Rating {
+			if _, exists := spec.Rating[k]; !exists {
+				spec.Rating[k] = v
+			}
+		}
+	}
+
+	// Initial state - merge maps, instance values override model
+	if m.InitialState != nil {
+		if spec.InitialState == nil {
+			spec.InitialState = make(map[string]float64)
+		}
+		for k, v := range m.InitialState {
+			if _, exists := spec.InitialState[k]; !exists {
+				spec.InitialState[k] = v
+			}
+		}
+	}
+
+	// Hazard rates - merge maps, instance values override model
+	if m.HazardRates != nil {
+		if spec.HazardRates == nil {
+			spec.HazardRates = make(map[string]float64)
+		}
+		for k, v := range m.HazardRates {
+			if _, exists := spec.HazardRates[k]; !exists {
+				spec.HazardRates[k] = v
+			}
+		}
+	}
+}

@@ -1,0 +1,4 @@
+# Preserve the exact bytes of frozen participant and evidence artifacts.
+submissions/** -whitespace
+results/** -whitespace
+public/refs/** -whitespace

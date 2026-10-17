@@ -1,0 +1,507 @@
+{
+  "kind": "author",
+  "models": [
+    {
+      "flow_rate": 0.0002,
+      "head": 123,
+      "id": "trial_coolant_eco",
+      "manufacturer": "orbital_systems",
+      "outcomes": [
+        {
+          "failed_role": "bearing_front",
+          "mechanism": "pump_bearing_wear",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "stator",
+          "mechanism": "motor_burnout",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "containment_shell",
+          "mechanism": "seal_degradation",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "impeller",
+          "mechanism": "impeller_erosion",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "controller_board",
+          "mechanism": "controller_failure",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        }
+      ],
+      "profile": "trial_serviceable_failure",
+      "quality_tier": "standard",
+      "schema": "trial_serviceable_pump",
+      "type": "coolant_pump"
+    },
+    {
+      "flow_rate": 0.0004,
+      "head": 60000,
+      "id": "trial_coolant_boost",
+      "manufacturer": "orbital_systems",
+      "outcomes": [
+        {
+          "failed_role": "bearing_front",
+          "mechanism": "pump_bearing_wear",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "stator",
+          "mechanism": "motor_burnout",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "containment_shell",
+          "mechanism": "seal_degradation",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "impeller",
+          "mechanism": "impeller_erosion",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        },
+        {
+          "failed_role": "controller_board",
+          "mechanism": "controller_failure",
+          "parts": [
+            {
+              "id": "stator",
+              "type": "stator"
+            },
+            {
+              "id": "rotor",
+              "type": "rotor"
+            },
+            {
+              "id": "bearing_front",
+              "type": "bearing"
+            },
+            {
+              "id": "bearing_rear",
+              "type": "bearing"
+            },
+            {
+              "id": "containment_shell",
+              "type": "housing"
+            },
+            {
+              "id": "impeller",
+              "type": "impeller"
+            },
+            {
+              "id": "pump_housing",
+              "type": "pressure_vessel"
+            },
+            {
+              "id": "controller_board",
+              "type": "pcb"
+            }
+          ]
+        }
+      ],
+      "profile": "trial_serviceable_failure",
+      "quality_tier": "standard",
+      "schema": "trial_serviceable_pump",
+      "type": "coolant_pump"
+    }
+  ],
+  "profile": [
+    {
+      "hazard_modifier": 1,
+      "mechanism": "pump_bearing_wear",
+      "roles": [
+        "bearing_front",
+        "bearing_rear"
+      ],
+      "weight": 1
+    },
+    {
+      "hazard_modifier": 1,
+      "mechanism": "motor_burnout",
+      "roles": [
+        "stator"
+      ],
+      "weight": 1
+    },
+    {
+      "hazard_modifier": 1,
+      "mechanism": "seal_degradation",
+      "roles": [
+        "containment_shell"
+      ],
+      "weight": 1
+    },
+    {
+      "hazard_modifier": 1,
+      "mechanism": "impeller_erosion",
+      "roles": [
+        "impeller"
+      ],
+      "weight": 1
+    },
+    {
+      "hazard_modifier": 1,
+      "mechanism": "controller_failure",
+      "roles": [
+        "controller_board"
+      ],
+      "weight": 1
+    }
+  ],
+  "schemas": [
+    {
+      "id": "trial_serviceable_pump",
+      "roles": [
+        {
+          "id": "stator",
+          "quantity": 1,
+          "required": true,
+          "type": "stator"
+        },
+        {
+          "id": "rotor",
+          "quantity": 1,
+          "required": true,
+          "type": "rotor"
+        },
+        {
+          "id": "bearing_front",
+          "quantity": 1,
+          "required": true,
+          "type": "bearing"
+        },
+        {
+          "id": "bearing_rear",
+          "quantity": 1,
+          "required": true,
+          "type": "bearing"
+        },
+        {
+          "id": "containment_shell",
+          "quantity": 1,
+          "required": true,
+          "type": "housing"
+        },
+        {
+          "id": "impeller",
+          "quantity": 1,
+          "required": true,
+          "type": "impeller"
+        },
+        {
+          "id": "pump_housing",
+          "quantity": 1,
+          "required": true,
+          "type": "pressure_vessel"
+        },
+        {
+          "id": "controller_board",
+          "quantity": 1,
+          "required": true,
+          "type": "pcb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+@experiment(functions)
+package reference
+import (
+ "list"
+ "math"
+)
+classify: func(ok: bool) -> string: [if ok {"satisfied"}, if !ok {"violated"}][0]
+report: {minimum: list.Min([2,1]), maximum: list.Max([2,1]), absolute: math.Abs(-1), verdict: classify(true)}

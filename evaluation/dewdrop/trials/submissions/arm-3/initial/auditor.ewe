@@ -1,0 +1,20 @@
+use cue "math" as math
+use cue "list" as list
+object audit {
+ relation observation(id: string, description: _)
+ // FACTS
+ public relation result(id: string, verdict: string)
+ result(?id, "satisfied") if {
+  observation(?id, ?value)
+  entails(?value, cue {verdict: "satisfied"})
+ }
+ result(?id, "violated") if {
+  observation(?id, ?value)
+  entails(?value, cue {verdict: "violated"})
+ }
+ result(?id, "unknown") if {
+  observation(?id, ?value)
+  entails(?value, cue {verdict: "unknown"})
+ }
+}
+ask audit.result(?id, ?verdict) with {work_limit: 2000000, time_limit_ms: 25000}

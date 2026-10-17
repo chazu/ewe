@@ -1,0 +1,442 @@
+{
+  "round": "revision",
+  "agent_trial": false,
+  "results": [
+    {
+      "arm": "arm-1",
+      "system": "prolog",
+      "build_passed": true,
+      "build_errors": [],
+      "runs": [
+        {
+          "case": "case_8e4ab601",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_079037a5",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_f96a19e9",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_39a85624",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_d26aa67d",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_82a9e8dd",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_4b6a3e30",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "empty_observations",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "mixed_missing_violation",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "equal_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "author_valid",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_head",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_mapping",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_outcome",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_role",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "own_constructed",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "zero_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "nonfinite",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "unordered_time",
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "arm": "arm-2",
+      "system": "cue",
+      "build_passed": true,
+      "build_errors": [],
+      "runs": [
+        {
+          "case": "case_8e4ab601",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_079037a5",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_f96a19e9",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_39a85624",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_d26aa67d",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_82a9e8dd",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_4b6a3e30",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "empty_observations",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "mixed_missing_violation",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "equal_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "author_valid",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_head",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_mapping",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_outcome",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_role",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "own_constructed",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "zero_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "nonfinite",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "unordered_time",
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "arm": "arm-3",
+      "system": "ewe",
+      "build_passed": true,
+      "build_errors": [],
+      "runs": [
+        {
+          "case": "case_8e4ab601",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_079037a5",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_f96a19e9",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_39a85624",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_d26aa67d",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_82a9e8dd",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_4b6a3e30",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "empty_observations",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "mixed_missing_violation",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "equal_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "author_valid",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_head",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_mapping",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_outcome",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_role",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "own_constructed",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "zero_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "nonfinite",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "unordered_time",
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "arm": "arm-4",
+      "system": "logtalk",
+      "build_passed": true,
+      "build_errors": [],
+      "runs": [
+        {
+          "case": "case_8e4ab601",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_079037a5",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_f96a19e9",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_39a85624",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_d26aa67d",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_82a9e8dd",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "case_4b6a3e30",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "empty_observations",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "mixed_missing_violation",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "equal_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "author_valid",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_head",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_mapping",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "bad_outcome",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_role",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "own_constructed",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "missing_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "zero_dt",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "nonfinite",
+          "passed": true,
+          "errors": []
+        },
+        {
+          "case": "unordered_time",
+          "passed": true,
+          "errors": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

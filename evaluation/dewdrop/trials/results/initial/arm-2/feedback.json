@@ -1,0 +1,10 @@
+{
+  "build_passed": true,
+  "build_errors": [],
+  "build_stderr": "",
+  "integrity_errors": [],
+  "tests_total": 20,
+  "tests_passed": 20,
+  "failures": [],
+  "revision_policy": "One revision turn, at most 10 logged invocations. Address own feedback only; no new scope. If all checks passed, keeping source unchanged is appropriate. No peer results supplied."
+}

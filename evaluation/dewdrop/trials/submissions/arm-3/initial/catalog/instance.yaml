@@ -1,0 +1,6 @@
+{
+  "latent_anatomy": {
+    "enabled": true,
+    "schema": "trial_serviceable_pump"
+  }
+}

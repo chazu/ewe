@@ -1,0 +1,101 @@
+id: std_coolant_pump
+display_name: "Magnetic-Coupled Coolant Pump"
+description: |
+  Internal structure of a spacecraft thermal control loop pump.
+  Brushless DC motor with magnetic coupling for hermetic seal.
+  No dynamic seals in wetted area - magnets couple through containment shell.
+  Designed for water-glycol or ammonia coolants.
+roles:
+  - id: stator
+    part_type: stator
+    quantity: 1
+    required: true
+    description: "Motor stator windings (dry side)"
+  - id: winding_insulation
+    part_type: winding_insulation
+    quantity: 1
+    required: true
+    description: "Enamel and slot insulation protecting windings"
+  - id: rotor_magnets
+    part_type: rotor
+    quantity: 1
+    required: true
+    description: "Permanent magnet rotor driving outer coupling"
+  - id: outer_magnet_ring
+    part_type: rotor
+    quantity: 1
+    required: true
+    description: "Outer magnetic coupling (motor side)"
+  - id: inner_magnet_ring
+    part_type: rotor
+    quantity: 1
+    required: true
+    description: "Inner magnetic coupling (impeller side, wetted)"
+  - id: containment_shell
+    part_type: housing
+    quantity: 1
+    required: true
+    description: "Hastelloy containment shell between magnet rings"
+  - id: impeller
+    part_type: impeller
+    quantity: 1
+    required: true
+    description: "Radial or axial flow impeller"
+  - id: bearing_front
+    part_type: bearing
+    quantity: 1
+    required: true
+    description: "Front ceramic bearing (wetted, coolant lubricated)"
+  - id: bearing_rear
+    part_type: bearing
+    quantity: 1
+    required: true
+    description: "Rear ceramic bearing (wetted, coolant lubricated)"
+  - id: shaft
+    part_type: shaft
+    quantity: 1
+    required: true
+    description: "Ceramic or stainless impeller shaft"
+  - id: pump_housing
+    part_type: pressure_vessel
+    quantity: 1
+    required: true
+    description: "Volute/pump casing containing fluid path"
+  - id: controller_board
+    part_type: pcb
+    quantity: 1
+    required: true
+    description: "BLDC motor controller with speed feedback"
+  - id: power_mosfets
+    part_type: semiconductor
+    quantity: 6
+    required: true
+    description: "Three-phase power bridge MOSFETs"
+failure_role_candidates:
+  pump_bearing_wear:
+    - bearing_front
+    - bearing_rear
+  magnetic_coupling_degradation:
+    - outer_magnet_ring
+    - inner_magnet_ring
+    - containment_shell
+  impeller_erosion:
+    - impeller
+  seal_degradation:
+    - containment_shell  # Hermetic seal failure
+  motor_burnout:
+    - stator
+    - winding_insulation
+  controller_failure:
+    - controller_board
+    - power_mosfets
+  flow_blockage:
+    - impeller
+    - pump_housing
+  bearing_failure:
+    - bearing_front
+    - bearing_rear
+  shaft_seize:
+    - bearing_front
+    - bearing_rear
+    - shaft

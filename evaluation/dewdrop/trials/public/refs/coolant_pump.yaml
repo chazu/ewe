@@ -1,0 +1,70 @@
+id: coolant_pump
+category: fluid_handling
+dry_mass_kg: 12   # kg, convenient default (tartan-dmdjh.23)
+display_name: "Coolant Pump"
+description: |
+  Low-flow, high-reliability pump for spacecraft thermal control loops.
+  Designed for continuous operation with water-glycol or ammonia coolants.
+  Brushless DC motor with magnetic coupling for leak-free operation.
+
+# === V3 Schema: Bus-based model ===
+networks:
+  fluid: pump           # Creates pressure differential in loop
+  thermal: source       # Generates heat from inefficiency
+  mechanical: driven    # Receives torque from motor
+
+observable:
+  temperature:
+    unit: C
+    description: "Pump body temperature"
+  pressure:
+    unit: Pa
+    description: "Discharge pressure"
+  flow_rate:
+    unit: m3/s
+    description: "Volumetric flow rate"
+  shaft_speed:
+    unit: rad/s
+    description: "Shaft rotational speed"
+
+rating:
+  required:
+    - head           # Nominal head in Pa
+    - flow_rate      # Nominal flow in m3/s
+  optional:
+    - shaft_speed
+
+derived_physics:
+  nominal_head:
+    scaling: pump_head_from_rating
+  thermal_mass:
+    scaling: thermal_mass_from_power
+    factor: 10.0
+  nominal_shaft_speed:
+    value: 300.0
+
+common_failure_mechanisms:
+  - pump_bearing_wear
+  - magnetic_coupling_degradation
+  - impeller_erosion
+  - seal_degradation
+  - motor_burnout
+  - controller_failure
+  - flow_blockage
+
+latent_schema: std_coolant_pump
+
+# Binding requirements for simulation
+bindings:
+  thermal:
+    type: motor
+    required: false
+    defaults:
+      max_winding_temp: 120  # Celsius - lower for sealed pumps
+  fluid:
+    type: pump
+    required: true
+    defaults:
+      nominal_head: 50000.0       # Pa
+      nominal_flow_rate: 0.0003   # m3/s (0.3 L/s)
+      nominal_shaft_speed: 300.0  # rad/s (~2865 RPM)

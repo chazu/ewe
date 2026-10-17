@@ -1,0 +1,8 @@
+{
+  "catalog": "/Users/chazu/dev/go/ewe/evaluation/dewdrop/trials/.cache/tartan/catalog",
+  "cue": "/tmp/dewdrop-cue-018-bin/cue",
+  "ewe": "/tmp/dewdrop-ewe",
+  "host": "/Users/chazu/dev/go/ewe/evaluation/dewdrop/trials/.cache/trial-host",
+  "logtalk_bootstrap": "/opt/homebrew/share/logtalk/integration/logtalk_swi.pl",
+  "swipl": "/opt/homebrew/bin/swipl"
+}

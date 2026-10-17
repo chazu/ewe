@@ -2,6 +2,8 @@
 
 Date: 16 October 2026. Branch: `eval/dewdrop-four-systems`.
 
+Follow-up: [matched authoring and source-fault trials](trials/RESULTS.md) now provide stronger runtime evidence and a corrected fresh-agent comparison. The results below remain the record of the first bounded exercise.
+
 **All four implementations pass the same 17-case contract-v1.1 corpus. CUE is the strongest immediate authoring baseline; this exercise does not yet justify expanding Ewe or adopting Logtalk. Prolog is a credible next step if relational audits grow beyond the small host traversal already sufficient for CUE.** This is a judgment about the measured scope, not a general language ranking.
 
 ## Measured acceptance

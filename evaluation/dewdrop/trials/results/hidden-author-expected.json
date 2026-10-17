@@ -1,0 +1,162 @@
+{
+  "author_valid": [
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "anatomy_contract",
+      "subject": "trial_serviceable_pump",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "failure_contract",
+      "subject": "trial_serviceable_failure",
+      "verdict": "satisfied"
+    }
+  ],
+  "bad_head": [
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "violated"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "anatomy_contract",
+      "subject": "trial_serviceable_pump",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "failure_contract",
+      "subject": "trial_serviceable_failure",
+      "verdict": "satisfied"
+    }
+  ],
+  "bad_mapping": [
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "anatomy_contract",
+      "subject": "trial_serviceable_pump",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "failure_contract",
+      "subject": "trial_serviceable_failure",
+      "verdict": "violated"
+    }
+  ],
+  "bad_outcome": [
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "violated"
+    },
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "anatomy_contract",
+      "subject": "trial_serviceable_pump",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "failure_contract",
+      "subject": "trial_serviceable_failure",
+      "verdict": "satisfied"
+    }
+  ],
+  "missing_role": [
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_eco",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "model_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "materialization_contract",
+      "subject": "trial_coolant_boost",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "anatomy_contract",
+      "subject": "trial_serviceable_pump",
+      "verdict": "violated"
+    },
+    {
+      "rule": "failure_contract",
+      "subject": "trial_serviceable_failure",
+      "verdict": "satisfied"
+    }
+  ]
+}

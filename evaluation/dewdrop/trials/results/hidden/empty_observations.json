@@ -1,0 +1,1 @@
+{"id":"empty_observations","kind":"trace","runs":[{"dt":0.01,"id":"training_0.01","nominal_head":30000,"nominal_speed":300,"pair":"training","samples":[]},{"dt":0.005,"id":"training_0.005","nominal_head":30000,"nominal_speed":300,"pair":"training","samples":[]}]}

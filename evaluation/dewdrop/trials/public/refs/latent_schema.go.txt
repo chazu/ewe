@@ -1,0 +1,83 @@
+package catalog
+
+// LatentSchema defines the internal structure template for complex components.
+// Internal parts are not instantiated until needed (failure, inspection, repair).
+//
+// Example YAML:
+//
+//	id: std_centrifugal_pump
+//	display_name: "Standard Centrifugal Pump"
+//	description: "Internal structure of a typical single-stage centrifugal pump"
+//	roles:
+//	  - id: motor
+//	    part_type: electric_motor
+//	    quantity: 1
+//	    required: true
+//	    description: "Main drive motor"
+//	  - id: shaft
+//	    part_type: shaft
+//	    quantity: 1
+//	    required: true
+//	  - id: bearing_front
+//	    part_type: bearing
+//	    quantity: 1
+//	    required: true
+//	  - id: bearing_rear
+//	    part_type: bearing
+//	    quantity: 1
+//	    required: true
+//	  - id: seal_primary
+//	    part_type: seal
+//	    quantity: 1
+//	    required: true
+//	  - id: impeller
+//	    part_type: impeller
+//	    quantity: 1
+//	    required: true
+//	  - id: housing
+//	    part_type: housing
+//	    quantity: 1
+//	    required: true
+type LatentSchema struct {
+	// ID uniquely identifies this schema
+	ID LatentSchemaID `yaml:"id" json:"id"`
+
+	// DisplayName is the human-readable name
+	DisplayName string `yaml:"display_name" json:"display_name"`
+
+	// Description provides details about this internal structure
+	Description string `yaml:"description,omitempty" json:"description,omitempty"`
+
+	// Roles defines the internal part positions in this schema
+	Roles []ComponentRole `yaml:"roles" json:"roles"`
+
+	// FailureRoleCandidates maps failure mechanisms to the roles that can cause them.
+	// This is used during anatomy resolution to identify which internal part
+	// is responsible for a given failure mechanism.
+	//
+	// Note: This is also defined in FailureProfile.Mechanisms[].InternalCauses.
+	// If both are present, the FailureProfile takes precedence as it's more specific.
+	// This field provides defaults when a FailureProfile doesn't specify causes.
+	FailureRoleCandidates map[FailureMechanismID][]ComponentRoleID `yaml:"failure_role_candidates,omitempty" json:"failure_role_candidates,omitempty"`
+}
+
+// ComponentRole defines a position within a latent schema that must be
+// filled by a component of a specific type.
+type ComponentRole struct {
+	// ID uniquely identifies this role within the schema
+	ID ComponentRoleID `yaml:"id" json:"id"`
+
+	// PartType is the ComponentTypeID of the component that fills this role
+	PartType ComponentTypeID `yaml:"part_type" json:"part_type"`
+
+	// Quantity is how many of this role exist (default 1)
+	// Example: A pump might have 2 bearings (bearing_front, bearing_rear)
+	// or you could have a single "bearings" role with Quantity: 2
+	Quantity int `yaml:"quantity,omitempty" json:"quantity,omitempty"`
+
+	// Required indicates if this role must be filled for the component to function
+	Required bool `yaml:"required,omitempty" json:"required,omitempty"`
+
+	// Description explains what this role does
+	Description string `yaml:"description,omitempty" json:"description,omitempty"`
+}

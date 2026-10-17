@@ -1,0 +1,12 @@
+{
+  "id": "trial_coolant_boost",
+  "type": "coolant_pump",
+  "manufacturer": "orbital_systems",
+  "quality_tier": "standard",
+  "rating": {
+    "head": 60000,
+    "flow_rate": 0.0004
+  },
+  "latent_schema_id": "trial_serviceable_pump",
+  "failure_profile_id": "trial_serviceable_failure"
+}

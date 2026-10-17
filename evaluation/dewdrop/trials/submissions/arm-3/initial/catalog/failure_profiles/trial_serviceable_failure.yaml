@@ -1,0 +1,66 @@
+{
+  "id": "trial_serviceable_failure",
+  "display_name": "Trial serviceable failure",
+  "component_type_id": "coolant_pump",
+  "mechanisms": [
+    {
+      "mechanism_id": "pump_bearing_wear",
+      "base_weight": 1,
+      "hazard_modifier": 1,
+      "internal_causes": [
+        {
+          "role_id": "bearing_front",
+          "weight": 1
+        },
+        {
+          "role_id": "bearing_rear",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mechanism_id": "motor_burnout",
+      "base_weight": 1,
+      "hazard_modifier": 1,
+      "internal_causes": [
+        {
+          "role_id": "stator",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mechanism_id": "seal_degradation",
+      "base_weight": 1,
+      "hazard_modifier": 1,
+      "internal_causes": [
+        {
+          "role_id": "containment_shell",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mechanism_id": "impeller_erosion",
+      "base_weight": 1,
+      "hazard_modifier": 1,
+      "internal_causes": [
+        {
+          "role_id": "impeller",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "mechanism_id": "controller_failure",
+      "base_weight": 1,
+      "hazard_modifier": 1,
+      "internal_causes": [
+        {
+          "role_id": "controller_board",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

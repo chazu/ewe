@@ -1,0 +1,21 @@
+# Orbital Systems Coolant Pump
+# Premium-grade coolant pump for primary thermal loops.
+
+id: orbital_coolant_pump
+display_name: Orbital Systems Coolant Pump
+description: Premium high-temperature coolant pump for reactor primary loops
+
+type: coolant_pump
+manufacturer: orbital_systems
+quality_tier: premium
+
+rating:
+  head: 100000
+  flow_rate: 0.002
+  # Sodium-loop duty: fluid-thermal advection (tartan-qlao) couples the pump
+  # body to the coolant it moves, and reactor primary loops run 400-700°C at
+  # full power. The coolant_pump type's default 120°C limit is for sealed
+  # water-glycol pumps and would cook this pump in minutes.
+  max_winding_temp: 800
+
+initial_temperature: 40.0

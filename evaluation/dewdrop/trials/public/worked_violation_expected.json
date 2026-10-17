@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "rule": "pump_affinity",
+      "subject": "training_0.01",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "heat_balance",
+      "subject": "training_0.01",
+      "verdict": "violated"
+    },
+    {
+      "rule": "stream_limit",
+      "subject": "training_0.01",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "thermal_energy",
+      "subject": "training_0.01",
+      "verdict": "violated"
+    },
+    {
+      "rule": "operating_response",
+      "subject": "training_0.01",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "off_response",
+      "subject": "training_0.01",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "failure_response",
+      "subject": "training_0.01",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "pump_affinity",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "heat_balance",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "stream_limit",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "thermal_energy",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "operating_response",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "off_response",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "failure_response",
+      "subject": "training_0.005",
+      "verdict": "satisfied"
+    },
+    {
+      "rule": "dt_agreement",
+      "subject": "training",
+      "verdict": "satisfied"
+    }
+  ]
+}

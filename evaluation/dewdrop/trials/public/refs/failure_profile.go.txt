@@ -1,0 +1,79 @@
+package catalog
+
+// FailureProfile aggregates failure mechanisms for a specific component type or model.
+// It defines which failure mechanisms apply and their relative likelihood.
+//
+// Example YAML:
+//
+//	id: pump_centrifugal_standard
+//	display_name: "Standard Centrifugal Pump Failure Profile"
+//	component_type_id: centrifugal_pump
+//	mechanisms:
+//	  - mechanism_id: seal_leak
+//	    base_weight: 1.0
+//	    hazard_modifier: 1.0
+//	    internal_causes:
+//	      - role_id: seal_primary
+//	        weight: 0.6
+//	      - role_id: housing
+//	        weight: 0.4
+//	  - mechanism_id: shaft_seize
+//	    base_weight: 0.6
+//	    hazard_modifier: 1.0
+//	    internal_causes:
+//	      - role_id: bearing_front
+//	        weight: 0.4
+//	      - role_id: bearing_rear
+//	        weight: 0.4
+//	      - role_id: shaft
+//	        weight: 0.2
+type FailureProfile struct {
+	// ID uniquely identifies this failure profile
+	ID FailureProfileID `yaml:"id" json:"id"`
+
+	// DisplayName is the human-readable name
+	DisplayName string `yaml:"display_name" json:"display_name"`
+
+	// ComponentTypeID references the component type this profile applies to.
+	// Use this for type-level profiles (applies to all models of this type).
+	ComponentTypeID ComponentTypeID `yaml:"component_type_id,omitempty" json:"component_type_id,omitempty"`
+
+	// ModelID references a specific model this profile applies to.
+	// More specific than ComponentTypeID; use for model-specific failure characteristics.
+	ModelID ModelID `yaml:"model_id,omitempty" json:"model_id,omitempty"`
+
+	// Mechanisms lists the failure mechanisms that can affect components with this profile
+	Mechanisms []FailureMechanismBinding `yaml:"mechanisms" json:"mechanisms"`
+}
+
+// FailureMechanismBinding links a failure mechanism to a failure profile with
+// context-specific parameters.
+type FailureMechanismBinding struct {
+	// MechanismID references the failure mechanism definition
+	MechanismID FailureMechanismID `yaml:"mechanism_id" json:"mechanism_id"`
+
+	// BaseWeight is the relative likelihood of this mechanism vs others in the profile.
+	// When a failure occurs, mechanisms are selected proportionally to their weights.
+	BaseWeight float64 `yaml:"base_weight" json:"base_weight"`
+
+	// HazardModifier adjusts the failure mechanism's base hazard parameters for this context.
+	// 1.0 = no change, >1.0 = more likely, <1.0 = less likely
+	HazardModifier float64 `yaml:"hazard_modifier" json:"hazard_modifier"`
+
+	// InternalCauses maps this failure mechanism to internal component roles
+	// for latent anatomy resolution. When this failure occurs, one of these
+	// roles will be identified as the failed part.
+	InternalCauses []InternalCause `yaml:"internal_causes,omitempty" json:"internal_causes,omitempty"`
+}
+
+// InternalCause links a failure mechanism to an internal component role
+// that can cause it.
+type InternalCause struct {
+	// RoleID references a role in the component's latent schema
+	RoleID ComponentRoleID `yaml:"role_id" json:"role_id"`
+
+	// Weight is the relative likelihood that this role is responsible
+	// when this failure mode occurs. Roles with lower quality have
+	// their effective weight increased during resolution.
+	Weight float64 `yaml:"weight" json:"weight"`
+}

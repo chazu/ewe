@@ -1,0 +1,210 @@
+{
+  "arm": "arm-3",
+  "round": "revision",
+  "submission_sha256": {
+    "NOTES.md": "0d1829a8be1b1a44c8a73d98b64f11d0ad224e0bdc1b6b5fc90950c762a9b615",
+    "auditor.ewe": "85d55e26d7c0a743a3adac01020537db8a2439c970d5b7314ae5ee1c361b9177",
+    "catalog/failure_profiles/trial_serviceable_failure.yaml": "e8af32b68577ce46a68a4fd56f81d3562273d6ece2debc68095dd689c8a54ac5",
+    "catalog/instance.yaml": "7bf8a5ab461193f3418a7cc5c4068901cb3459e8a9d8b8ef5d43de6b6047a30c",
+    "catalog/latent_schemas/trial_serviceable_pump.yaml": "79ec2624efa0917f4ee2fd61107c5dbda051c3940f2abdb671bfbe6b76580fe7",
+    "catalog/models/trial_coolant_boost.yaml": "bdf25f7e3f297712d4cb201074bd513f2ab0d53a818c85acc542d2e22974991b",
+    "catalog/models/trial_coolant_eco.yaml": "15233f8bcc1f3aad3e6526f8eb5ced727a159ee8d96bfb389b87ca4a8efbfbf8",
+    "check.py": "7539da24e2ef1c8a682b2fece25781d4e3ad55d8e9edeb9de2417e38b6e66e6f",
+    "rules/anatomy_contract.cue": "dac8d2294871d60a242566bd2cd072327750be35e3b48319f8c183fd85ece3a3",
+    "rules/dt_agreement.cue": "2b4da659661b30820c6b170145160e90c2fc7fed7307d3d71c2a92f311370b48",
+    "rules/failure_contract.cue": "ef2aa21105a5e5aa2b849846eb4d963fb1bef3506ad8fd2e1790139f5285d579",
+    "rules/failure_response.cue": "dd9f95b0acb6c3d444261a07889642507c74562658facbd0c22def77be779d11",
+    "rules/heat_balance.cue": "459ee71c2ef7a98bb12db927bbcb1de74bc2c5de269151e47f00e0821064ada5",
+    "rules/materialization_contract.cue": "2d47c9c11c3e9d0151a04aa5f19502db480ed4ac47a270094549fa3908ec799e",
+    "rules/model_contract.cue": "7cc8bccae8902c05da1ce716700b4484460058ecfac781b0bb316ffe8e644b45",
+    "rules/off_response.cue": "01608324ac106b712c9854902a5f375ef043d3c7bf221a225131ac8fec36b456",
+    "rules/operating_response.cue": "54c3afbb79ff62d24363ee4b80a40ab192e58abadb22aef05ff3680dfb1773cf",
+    "rules/pump_affinity.cue": "42b1ac4092ec8e06aa3cb9dcc6988ad88adfea235b83c3d45c17acd7f44ede39",
+    "rules/stream_limit.cue": "4820b7ed9e73138633f3517b251e5763719b6b7511acf700ac911657627b2979",
+    "rules/thermal_energy.cue": "e5539fef87857bf2da1113d27771de4e454cd3a86477d2e1eec6368f4891a4fa"
+  },
+  "integrity_errors": [],
+  "runs": [
+    {
+      "case": "case_8e4ab601",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.31116625,
+      "exit_code": 0
+    },
+    {
+      "case": "case_079037a5",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.27655525000000003,
+      "exit_code": 0
+    },
+    {
+      "case": "case_f96a19e9",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.30583962499999995,
+      "exit_code": 0
+    },
+    {
+      "case": "case_39a85624",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.293331,
+      "exit_code": 0
+    },
+    {
+      "case": "case_d26aa67d",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.29462283300000003,
+      "exit_code": 0
+    },
+    {
+      "case": "case_82a9e8dd",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.2935880420000001,
+      "exit_code": 0
+    },
+    {
+      "case": "case_4b6a3e30",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.2897972910000002,
+      "exit_code": 0
+    },
+    {
+      "case": "empty_observations",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.06816804100000029,
+      "exit_code": 0
+    },
+    {
+      "case": "mixed_missing_violation",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.2611522909999997,
+      "exit_code": 0
+    },
+    {
+      "case": "equal_dt",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.28145070799999994,
+      "exit_code": 0
+    },
+    {
+      "case": "author_valid",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.09321254200000029,
+      "exit_code": 0
+    },
+    {
+      "case": "bad_head",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.09459558300000026,
+      "exit_code": 0
+    },
+    {
+      "case": "bad_mapping",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.09406274999999997,
+      "exit_code": 0
+    },
+    {
+      "case": "bad_outcome",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.09452579200000022,
+      "exit_code": 0
+    },
+    {
+      "case": "missing_role",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.09465062499999988,
+      "exit_code": 0
+    },
+    {
+      "case": "own_constructed",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.09210512499999979,
+      "exit_code": 0
+    },
+    {
+      "case": "missing_dt",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.026186415999999824
+    },
+    {
+      "case": "zero_dt",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.025334583999999882
+    },
+    {
+      "case": "nonfinite",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.026018666999999773
+    },
+    {
+      "case": "unordered_time",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.026304040999999945
+    }
+  ],
+  "shell_calls": 1,
+  "build": {
+    "exit_code": 0,
+    "stderr": "",
+    "seconds": 0.12243,
+    "raw_errors": [],
+    "checks": [
+      {
+        "subject": "trial_coolant_eco",
+        "rule": "model_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_coolant_eco",
+        "rule": "materialization_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_coolant_boost",
+        "rule": "model_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_coolant_boost",
+        "rule": "materialization_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_serviceable_pump",
+        "rule": "anatomy_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_serviceable_failure",
+        "rule": "failure_contract",
+        "verdict": "satisfied"
+      }
+    ],
+    "passed": true
+  },
+  "passed": true
+}

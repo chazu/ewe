@@ -1,0 +1,72 @@
+{
+  "id": "trial_serviceable_pump",
+  "display_name": "Trial serviceable pump",
+  "roles": [
+    {
+      "id": "stator",
+      "part_type": "stator",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "rotor",
+      "part_type": "rotor",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "bearing_front",
+      "part_type": "bearing",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "bearing_rear",
+      "part_type": "bearing",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "containment_shell",
+      "part_type": "housing",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "impeller",
+      "part_type": "impeller",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "pump_housing",
+      "part_type": "pressure_vessel",
+      "quantity": 1,
+      "required": true
+    },
+    {
+      "id": "controller_board",
+      "part_type": "pcb",
+      "quantity": 1,
+      "required": true
+    }
+  ],
+  "failure_role_candidates": {
+    "pump_bearing_wear": [
+      "bearing_front",
+      "bearing_rear"
+    ],
+    "motor_burnout": [
+      "stator"
+    ],
+    "seal_degradation": [
+      "containment_shell"
+    ],
+    "impeller_erosion": [
+      "impeller"
+    ],
+    "controller_failure": [
+      "controller_board"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "integrity_passed": true,
+  "errors": [],
+  "summary": [
+    {
+      "arm": "arm-1",
+      "system": "prolog",
+      "round": "initial",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 8,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-1",
+      "system": "prolog",
+      "round": "revision",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 1,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-2",
+      "system": "cue",
+      "round": "initial",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 16,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-2",
+      "system": "cue",
+      "round": "revision",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 1,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-3",
+      "system": "ewe",
+      "round": "initial",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 13,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-3",
+      "system": "ewe",
+      "round": "revision",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 1,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-4",
+      "system": "logtalk",
+      "round": "initial",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 10,
+      "source_unchanged_from_initial": true
+    },
+    {
+      "arm": "arm-4",
+      "system": "logtalk",
+      "round": "revision",
+      "build_passed": true,
+      "passed": true,
+      "cases_passed": 20,
+      "cases_total": 20,
+      "shell_calls": 1,
+      "source_unchanged_from_initial": true
+    }
+  ],
+  "limits": "File hashes and logged budgets are verified. Per-agent read isolation is instructional; token budgets and model randomness are not measured."
+}

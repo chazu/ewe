@@ -1,0 +1,198 @@
+{
+  "arm": "arm-1",
+  "round": "revision",
+  "submission_sha256": {
+    "NOTES.md": "b7f8ea67ec0eafb52fe9dc76a424f3f37d798b18e3ec783ca2b33d3cef0cb656",
+    "catalog/failure_profiles/trial_serviceable_failure.yaml": "59e6241e26cecf32f7a8c9fcb70d2b8fe819c3bfbd0b44dfb1e772ffd8e68cef",
+    "catalog/instance.yaml": "7bf8a5ab461193f3418a7cc5c4068901cb3459e8a9d8b8ef5d43de6b6047a30c",
+    "catalog/latent_schemas/trial_serviceable_pump.yaml": "79ec2624efa0917f4ee2fd61107c5dbda051c3940f2abdb671bfbe6b76580fe7",
+    "catalog/models/trial_coolant_boost.yaml": "bdf25f7e3f297712d4cb201074bd513f2ab0d53a818c85acc542d2e22974991b",
+    "catalog/models/trial_coolant_eco.yaml": "15233f8bcc1f3aad3e6526f8eb5ced727a159ee8d96bfb389b87ca4a8efbfbf8",
+    "check.py": "83932b277b8a699079837d3710c2ffe4b80618f0e3415e23830d930d9312bc4c",
+    "main.pl": "0fb3f9fab090fc5c5b36966065a03ab3d23cef2b31b9dd6cea8e89da542269b8"
+  },
+  "integrity_errors": [],
+  "runs": [
+    {
+      "case": "case_8e4ab601",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04980225000000002,
+      "exit_code": 0
+    },
+    {
+      "case": "case_079037a5",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04765758300000003,
+      "exit_code": 0
+    },
+    {
+      "case": "case_f96a19e9",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.047392040999999996,
+      "exit_code": 0
+    },
+    {
+      "case": "case_39a85624",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04796154199999997,
+      "exit_code": 0
+    },
+    {
+      "case": "case_d26aa67d",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.047491000000000005,
+      "exit_code": 0
+    },
+    {
+      "case": "case_82a9e8dd",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04760845800000002,
+      "exit_code": 0
+    },
+    {
+      "case": "case_4b6a3e30",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.047457042000000005,
+      "exit_code": 0
+    },
+    {
+      "case": "empty_observations",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.039187208000000084,
+      "exit_code": 0
+    },
+    {
+      "case": "mixed_missing_violation",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04765958399999992,
+      "exit_code": 0
+    },
+    {
+      "case": "equal_dt",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04779337500000003,
+      "exit_code": 0
+    },
+    {
+      "case": "author_valid",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04078454100000006,
+      "exit_code": 0
+    },
+    {
+      "case": "bad_head",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04081308299999997,
+      "exit_code": 0
+    },
+    {
+      "case": "bad_mapping",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04050720799999996,
+      "exit_code": 0
+    },
+    {
+      "case": "bad_outcome",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04086254200000006,
+      "exit_code": 0
+    },
+    {
+      "case": "missing_role",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.03990274999999999,
+      "exit_code": 0
+    },
+    {
+      "case": "own_constructed",
+      "passed": true,
+      "errors": [],
+      "seconds": 0.04031462500000005,
+      "exit_code": 0
+    },
+    {
+      "case": "missing_dt",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.04533979099999996
+    },
+    {
+      "case": "zero_dt",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.044449916000000145
+    },
+    {
+      "case": "nonfinite",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.021173791999999914
+    },
+    {
+      "case": "unordered_time",
+      "passed": true,
+      "errors": [],
+      "exit_code": 1,
+      "seconds": 0.04482233400000002
+    }
+  ],
+  "shell_calls": 1,
+  "build": {
+    "exit_code": 0,
+    "stderr": "",
+    "seconds": 0.12212108300000002,
+    "raw_errors": [],
+    "checks": [
+      {
+        "subject": "trial_coolant_eco",
+        "rule": "model_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_coolant_eco",
+        "rule": "materialization_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_coolant_boost",
+        "rule": "model_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_coolant_boost",
+        "rule": "materialization_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_serviceable_pump",
+        "rule": "anatomy_contract",
+        "verdict": "satisfied"
+      },
+      {
+        "subject": "trial_serviceable_failure",
+        "rule": "failure_contract",
+        "verdict": "satisfied"
+      }
+    ],
+    "passed": true
+  },
+  "passed": true
+}

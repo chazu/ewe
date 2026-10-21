@@ -12,7 +12,7 @@ func builtinArity(name string) int {
 	switch name {
 	case "entails":
 		return 2
-	case "refine":
+	case "refine", "field":
 		return 3
 	default:
 		return -1
@@ -135,7 +135,32 @@ func (r *resolver) goal(owner *Object, declaration *syntax.Goal, variables map[s
 		}
 		goal.Args = append(goal.Args, term)
 	}
+	if goal.Builtin == "field" && goal.Args[1].Variable == nil {
+		if err := fieldPath(goal.Args[1].Value); err != nil {
+			return nil, errorAt(goal.Args[1].Syntax, err.Error(), nil)
+		}
+	}
 	return goal, nil
+}
+
+// fieldPath rejects a path known not to be a CUE path. Evaluation checks a
+// path that is not yet concrete. IsConcrete is false for a default-bearing
+// value, so String cannot select a default here.
+func fieldPath(v cue.Value) error {
+	if v.IncompleteKind()&cue.StringKind == 0 {
+		return fmt.Errorf("field path must be a CUE string")
+	}
+	if !v.IsConcrete() {
+		return nil
+	}
+	text, err := v.String()
+	if err != nil {
+		return fmt.Errorf("field path must be a CUE string: %v", err)
+	}
+	if err := cue.ParsePath(text).Err(); err != nil {
+		return fmt.Errorf("invalid field path %q: %v", text, err)
+	}
+	return nil
 }
 
 func (r *resolver) receiver(owner *Object, ref *syntax.ObjectRef) (*ObjectBinding, error) {

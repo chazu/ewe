@@ -525,3 +525,60 @@ func TestBudgetBoundsLoadedFacts(t *testing.T) {
 		t.Fatalf("reading a fact source was not charged to the budget: %+v", r)
 	}
 }
+
+func TestField(t *testing.T) {
+	p := program(t, `object users {
+    relation user(u: {id: string, status: string, ...})
+    relation path(p: string)
+    public relation status(id: string, status: string)
+    public relation gone(id: string)
+    public relation pick(v: _)
+    user(cue {id: "a", status: "ACTIVE"})
+    user(cue {id: "b", status: "DEPROVISIONED"})
+    user(cue {id: "c", status: "ACTIVE" | "DEPROVISIONED"})
+    user(cue {id: "d", status: *"ACTIVE" | "DEPROVISIONED"})
+    path(string); path(*"status" | "id"); path("id")
+    status(?id, ?s) if { user(?u); field(?u, "id", ?id); field(?u, "status", ?s) }
+    gone(?id) if { user(?u); field(?u, "status", "DEPROVISIONED"); field(?u, "id", ?id) }
+    pick(?v) if { user(?u); path(?p); field(?u, ?p, ?v) }
+}
+ask field(cue {a: {b: {c: [1, 2]}}}, "a.b", ?v)
+ask field(cue {a: 1, b?: 2, [=~"^p"]: int, ...}, "b", ?v)
+ask field(cue {a: 1, b?: 2, [=~"^p"]: int, ...}, "pz", ?v)
+ask field(cue {a: 1, ...}, "missing", ?v)
+ask users.status("d", ?s)
+ask users.gone(?id)
+ask users.pick(?v)
+ask field(cue {a: 1}, *"a b[" | "a", ?v)
+ask field(cue {a: 1}, string, ?v)
+`)
+	r := evaluate(t, p, 0)
+	if len(r.Answers) != 1 || r.Answers[0].Values["v"].Unify(p.Context.CompileString(`{c: [1, 2]}`)).Validate() != nil {
+		t.Fatalf("nested field not bound: %+v", r.Answers)
+	}
+	if node := r.Graph[0]; node.Kind != "field" || len(node.Inputs) != 3 || node.Inputs[1] != `"a.b"` {
+		t.Fatalf("field proof node: %+v", r.Graph)
+	}
+	for _, index := range []int{1, 2, 3} {
+		if r := evaluate(t, p, index); r.Search != "complete" || len(r.Answers) != 0 || r.Rejected["field_absent"] == 0 {
+			t.Fatalf("query %d: an absent field was treated as present: %+v", index+1, r)
+		}
+	}
+	r = evaluate(t, p, 4)
+	if len(r.Answers) != 1 || !strings.Contains(r.Answers[0].Display["s"], `*"ACTIVE" | "DEPROVISIONED"`) {
+		t.Fatalf("field selected a default: %+v", r.Answers)
+	}
+	r = evaluate(t, p, 5)
+	if got := strings.Join(stringsFor(t, r, "id"), ","); got != "b,c,d" || r.Rejected["constraint_conflict"] == 0 {
+		t.Fatalf("field did not filter by unification: %s, %+v", got, r.Rejected)
+	}
+	r = evaluate(t, p, 6)
+	if len(r.Answers) != 4 || r.Rejected["field_path"] == 0 || r.Search != "complete" {
+		t.Fatalf("non-concrete paths were not rejected branches: %d answers, %+v", len(r.Answers), r.Rejected)
+	}
+	for _, index := range []int{7, 8} {
+		if r := evaluate(t, p, index); len(r.Answers) != 0 || r.Rejected["field_path"] != 1 {
+			t.Fatalf("query %d: a non-concrete literal path was not a rejected branch: %+v", index+1, r)
+		}
+	}
+}

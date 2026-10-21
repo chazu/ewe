@@ -285,6 +285,25 @@ func (e *evaluation) builtin(goal *resolve.Goal, current *instance, s *state) bo
 			return false
 		}
 		values = append(values, value)
+	case "field":
+		path, ok := e.fieldPath(requirement)
+		if !ok || !e.work(1) {
+			return false
+		}
+		// LookupPath reports optional, pattern-only, and open-struct fields as
+		// absent, and does not choose a disjunct of the record.
+		value := input.LookupPath(path)
+		if !e.checkContext() {
+			return false
+		}
+		if !value.Exists() {
+			e.result.Rejected["field_absent"]++
+			return false
+		}
+		if !e.bind(s, goal.Args[2], current, value) {
+			return false
+		}
+		values = append(values, value)
 	default:
 		e.err = fmt.Errorf("unknown builtin %s", goal.Builtin)
 		return false
@@ -303,6 +322,21 @@ func (e *evaluation) builtin(goal *resolve.Goal, current *instance, s *state) bo
 	}
 	s.children = append(s.children, id)
 	return true
+}
+
+// Kind is BottomKind for a non-concrete or default-bearing value, so String
+// cannot select a default here.
+func (e *evaluation) fieldPath(v cue.Value) (cue.Path, bool) {
+	if v.Kind() == cue.StringKind {
+		text, _ := v.String()
+		if path := cue.ParsePath(text); path.Err() == nil {
+			return path, true
+		}
+	}
+	if e.work(0) {
+		e.result.Rejected["field_path"]++
+	}
+	return cue.Path{}, false
 }
 
 func (e *evaluation) publishState(s *state, children []string) {

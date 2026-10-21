@@ -29,6 +29,12 @@ go build -o /tmp/ewe ./cmd/ewe
 
 Use `run --explain` for supporting graphs or `run --json` for structured results with CUE syntax preserved. The first five milestone queries complete; the sixth intentionally reports an incomplete search because its work limit is one. An incomplete run exits with status `3`. Evaluation uses only public CUE APIs and runs in a supervised process for hard deadlines and cancellation.
 
+[`lang-examples/trace`](lang-examples/trace) judges recorded runs of a digital twin. Its CUE package holds raw request/response records and projects each run into facts. The program loads a run with a `facts` member, extracts a recorded user's `id` with `field`, and orders steps with `less`:
+
+```sh
+/tmp/ewe run lang-examples/trace/deleted-users-stay-gone.ewe
+```
+
 ## Install
 
 ```

@@ -13,6 +13,10 @@
   (expand-file-name "../lang-examples/first-milestone.ewe"
                     (file-name-directory (or load-file-name buffer-file-name))))
 
+(defconst ewe-mode-tests--trace-example
+  (expand-file-name "../lang-examples/trace/deleted-users-stay-gone.ewe"
+                    (file-name-directory (or load-file-name buffer-file-name))))
+
 (defmacro ewe-mode-tests--with-buffer (text &rest body)
   "Run BODY in an `ewe-mode' buffer containing TEXT, fully fontified."
   (declare (indent 1))
@@ -45,6 +49,19 @@
         (forward-line 1))
       (should (equal (buffer-string) original)))))
 
+(ert-deftest ewe-mode-reindents-trace-example-unchanged ()
+  (let ((original (with-temp-buffer
+                    (insert-file-contents ewe-mode-tests--trace-example)
+                    (buffer-string))))
+    (with-temp-buffer
+      (insert original)
+      (ewe-mode)
+      (goto-char (point-min))
+      (while (not (eobp))
+        (unless (looking-at "[ \t]*$") (ewe-mode-indent-line))
+        (forward-line 1))
+      (should (equal (buffer-string) original)))))
+
 (ert-deftest ewe-mode-indents-from-flat ()
   (ewe-mode-tests--with-buffer
       "object o implements P {\nr(?x) if {\ns.f(?x, cue {\na: 1\n})\n}\n}\n"
@@ -66,7 +83,9 @@
               "    relation service(id: string, d: infra.#Service)\n"
               "}\n"
               "object o implements Inventory {\n"
+              "    facts infra.recorded\n"
               "    k(?id) if { entails(?id, infra.#Prod) }\n"
+              "    j(?i) if { field(?u, \"id\", ?i); less(1, 2) }\n"
               "    service(\"a\", cue {\n"
               "        replicas: 3\n"
               "    })\n"
@@ -79,7 +98,10 @@
     (should (eq (ewe-mode-tests--face-at "Inventory") 'ewe-face-type))
     (should (eq (ewe-mode-tests--face-at "service(") 'font-lock-function-name-face))
     (should (eq (ewe-mode-tests--face-at "#Service") 'ewe-face-type))
+    (should (eq (ewe-mode-tests--face-at "facts") 'ewe-face-keyword))
     (should (eq (ewe-mode-tests--face-at "entails") 'ewe-face-builtin))
+    (should (eq (ewe-mode-tests--face-at "field") 'ewe-face-builtin))
+    (should (eq (ewe-mode-tests--face-at "less") 'ewe-face-builtin))
     (should (eq (ewe-mode-tests--face-at "?id") 'ewe-face-variable))
     (should (eq (ewe-mode-tests--face-at "\"p\"") 'font-lock-string-face))
     (should (eq (ewe-mode-tests--face-at "replicas") 'ewe-face-cue))

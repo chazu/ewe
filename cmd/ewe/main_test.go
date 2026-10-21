@@ -16,6 +16,14 @@ func TestCheckMilestone(t *testing.T) {
 	}
 }
 
+func TestCheckTraceExample(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	status := run([]string{"check", "../../lang-examples/trace/deleted-users-stay-gone.ewe"}, &stdout, &stderr)
+	if status != 0 || stderr.Len() != 0 || !strings.Contains(stdout.String(), "1 protocols, 2 objects, 4 queries") {
+		t.Fatalf("status=%d stdout=%q stderr=%q", status, &stdout, &stderr)
+	}
+}
+
 func TestCheckErrors(t *testing.T) {
 	dir := t.TempDir()
 	filename := filepath.Join(dir, "invalid.ewe")

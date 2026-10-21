@@ -1,0 +1,65 @@
+// Scenario: a user Okta has removed never shows up in a later list response.
+//
+// The judge reads recorded twin runs from CUE data. runs.cue holds the raw
+// request/response records and the twin's state before each request;
+// facts.cue projects each run into the facts shape. The judge needs no
+// recursive ordering relation and no duplicated id argument: less orders
+// steps, and field extracts the id from the recorded user.
+// Build: go build -o /tmp/ewe ./cmd/ewe
+// Run:   /tmp/ewe run lang-examples/trace/deleted-users-stay-gone.ewe
+// Add --explain to see that each loaded fact's proof names facts.cue.
+
+use cue "ewe.example/milestone/trace" as trace
+
+protocol Trace {
+    relation delete_call(step: int, user: trace.#User)
+    relation listed(step: int, id: string)
+}
+
+// One recorded run. Resolution cannot read trace.facts[name] before name is
+// known, so each instance checks its own data during evaluation.
+object recorded(name: string) implements Trace {
+    facts trace.facts[name]
+}
+
+object deleted_users_stay_gone(run: Trace) {
+    public relation reappeared(id: string, removed_at: int, listed_at: int)
+    public relation possibly_reappeared(id: string, removed_at: int, listed_at: int)
+
+    // Evidence: the recorded state establishes that this DELETE removed the user.
+    reappeared(?id, ?removed, ?seen) if {
+        run.delete_call(?removed, ?user)
+        entails(?user, trace.#Deprovisioned)
+        field(?user, "id", ?id)
+        run.listed(?seen, ?id)
+        less(?removed, ?seen)
+    }
+
+    // Proposal: the recorded state allows that this DELETE removed the user.
+    possibly_reappeared(?id, ?removed, ?seen) if {
+        run.delete_call(?removed, ?user)
+        refine(?user, trace.#Deprovisioned, ?gone)
+        field(?gone, "id", ?id)
+        run.listed(?seen, ?id)
+        less(?removed, ?seen)
+    }
+}
+
+// Query 1: the clean run lists ben before the DELETE that removes him, never after.
+ask deleted_users_stay_gone(recorded("clean")).reappeared(?id, ?removed, ?seen)
+// Expected: answers: []; search: complete.
+// less rejects step 1's listing; step 2's DELETE saw an ACTIVE user, which
+// does not entail #Deprovisioned.
+
+// Query 2: the buggy run lists ben after his removal.
+ask deleted_users_stay_gone(recorded("buggy")).reappeared(?id, ?removed, ?seen)
+// Expected: answers: [{id: "00u3", removed: 3, seen: 4}]; search: complete.
+// The fact proofs point at the projection in facts.cue.
+
+// Query 3: an unknown status is not evidence of removal.
+ask deleted_users_stay_gone(recorded("unknown")).reappeared(?id, ?removed, ?seen)
+// Expected: answers: []; search: complete.
+
+// Query 4: the unknown status allows removal, so the listing is a possible bug.
+ask deleted_users_stay_gone(recorded("unknown")).possibly_reappeared(?id, ?removed, ?seen)
+// Expected: answers: [{id: "00u3", removed: 2, seen: 3}]; search: complete.

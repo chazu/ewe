@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"os/exec"
@@ -138,6 +139,27 @@ func TestBuiltCLI(t *testing.T) {
 		}
 		if i == 2 && !strings.Contains(result.Result.Answers[0].Display["description"], "int & >=2") {
 			t.Fatal("CLI hid the proposal's residual constraint")
+		}
+	}
+	cmd = exec.Command(binary, "run", "--json", "../../lang-examples/trace/deleted-users-stay-gone.ewe")
+	stdout.Reset()
+	stderr.Reset()
+	cmd.Stdout, cmd.Stderr = &stdout, &stderr
+	if err := cmd.Run(); err != nil || stderr.Len() != 0 {
+		t.Fatalf("trace run status: %v, %s", err, &stderr)
+	}
+	decoder = json.NewDecoder(&stdout)
+	for i, want := range []string{"", `id="00u3" removed=3 seen=4`, "", `id="00u3" removed=2 seen=3`} {
+		var result output
+		if err := decoder.Decode(&result); err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, answer := range result.Result.Answers {
+			got = append(got, fmt.Sprintf("id=%s removed=%s seen=%s", answer.Bindings["id"], answer.Bindings["removed"], answer.Bindings["seen"]))
+		}
+		if result.Query != i+1 || result.Result.Search != "complete" || strings.Join(got, "; ") != want {
+			t.Fatalf("trace query %d: got %q, want %q", i+1, got, want)
 		}
 	}
 	// A successful complete run has exit status zero; a completed search with

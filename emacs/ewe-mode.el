@@ -18,7 +18,8 @@
 ;;   ask Goal [with { CUE }]
 ;;
 ;; Inside object bodies, relations are facts (Name(args)), rules
-;; (Name(args) if { Goal ... }), and built-in relations (entails, refine).
+;; (Name(args) if { Goal ... }), fact sources (facts <CUE expression>),
+;; and built-in relations (entails, refine, field, less).
 ;; CUE values and constraints appear as `cue { ... }' blocks, in
 ;; `with { ... }' clauses, or as ordinary CUE expressions; logical
 ;; variables are written `?name' and are distinct from CUE references
@@ -55,7 +56,7 @@ Defaults to the EWE environment variable, or `ewe' on the PATH."
   '((((class color) (background dark))  :foreground "LightBlue" :weight bold)
     (((class color) (background light)) :foreground "RoyalBlue4" :weight bold)
     (t :inherit font-lock-keyword-face))
-  "Face for Ewe keywords: use, protocol, object, relation, ask, if, with.")
+  "Face for Ewe keywords: use, protocol, object, relation, facts, ask, if, with.")
 
 (defface ewe-face-builtin
   '((((class color) (background dark))  :foreground "LightGoldenrod2")
@@ -108,10 +109,10 @@ Defaults to the EWE environment variable, or `ewe' on the PATH."
 
 (defconst ewe-keywords
   '("use" "cue" "as" "protocol" "object" "implements"
-    "relation" "public" "ask" "if" "with")
+    "relation" "public" "facts" "ask" "if" "with")
   "Reserved words of Ewe declarations and goals.")
 
-(defconst ewe-builtins '("entails" "refine")
+(defconst ewe-builtins '("entails" "refine" "field" "less")
   "Built-in relations.")
 
 (defconst ewe--cue-block-re "\\_<\\(?:cue\\|with\\)\\_>[ \t]*{"

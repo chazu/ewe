@@ -18,10 +18,13 @@ Descriptions answer “what is possible?” Relations answer “what is connecte
 | Logical variable | Share an unknown across goals |
 | Relation declaration | Name a relationship with CUE constraints on arguments |
 | Fact | Assert a relationship within an object |
+| Fact source | Load an object's facts from CUE data in the import snapshot |
 | Rule | Derive one conclusion from a conjunction of goals |
 | Alternative clauses | Provide multiple derivations of a relation |
 | Unification | Combine compatible descriptions and bind variables |
 | Entailment test | Check whether existing information establishes a constraint |
+| Field projection | Bind a field of a description without selecting defaults |
+| Ordering test | Compare concrete scalars with CUE's `<` |
 | Object | Encapsulate a reasoning context |
 | Protocol and conformance | Declare and check an object's public relational interface |
 | Visibility | Public interface relations; private helpers |

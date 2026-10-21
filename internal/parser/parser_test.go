@@ -195,6 +195,45 @@ ask empty().fact(); ask fact()
 	parse(t, "")
 }
 
+func TestFactSources(t *testing.T) {
+	source := `object run(name: string) {
+    relation next(step: int, following: int)
+    facts trace.runs[name]
+    facts {next: [{step: 1, following: 2}]}; facts(1)
+    next(?a, ?b) if { facts(?a, ?b) }
+}
+`
+	members := parse(t, source).Decls[0].(*syntax.Object).Members
+	if len(members) != 5 {
+		t.Fatalf("got %d members", len(members))
+	}
+	for i, want := range []string{"facts trace.runs[name]", "facts {next: [{step: 1, following: 2}]}"} {
+		n, ok := members[i+1].(*syntax.FactSource)
+		if !ok {
+			t.Fatalf("member %d is %T, want a fact source", i+1, members[i+1])
+		}
+		span := n.Range()
+		if got := source[span.Start.Offset:span.End.Offset]; got != want || n.Expr.Text != strings.TrimPrefix(want, "facts ") || n.Expr.Explicit {
+			t.Fatalf("fact source span %q, expression %q", got, n.Expr.Text)
+		}
+		if span.Start.Line != i+3 || span.Start.Column != 5 {
+			t.Fatalf("fact source position %+v", span.Start)
+		}
+	}
+	if _, ok := members[1].(*syntax.FactSource).Expr.Expr.(*cueast.IndexExpr); !ok {
+		t.Fatal("fact source expression was not delegated to CUE")
+	}
+	if head, ok := members[3].(*syntax.Clause); !ok || head.Head.Relation != "facts" || len(head.Head.Args) != 1 {
+		t.Fatalf("facts( did not parse as a goal for resolution to reject: %T", members[3])
+	}
+	if goal := members[4].(*syntax.Clause).Body[0]; goal.Relation != "facts" {
+		t.Fatal("facts( in a body did not parse as a goal")
+	}
+	if _, err := parser.Parse("broken.ewe", []byte("object o {\n    facts\n}")); err == nil || !strings.Contains(err.Error(), "broken.ewe:2:10: expected CUE expression") {
+		t.Fatalf("empty fact source: %v", err)
+	}
+}
+
 func TestMultilineParametersAndArguments(t *testing.T) {
 	f := parse(t, `object example(
     source: Inventory,

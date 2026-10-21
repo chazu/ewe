@@ -189,9 +189,12 @@ func (p *parser) object() (*syntax.Object, error) {
 	p.separators()
 	for p.current().kind != token.RBRACE {
 		var member syntax.Member
-		if p.current().lit == "relation" || p.current().lit == "public" {
+		switch {
+		case p.current().lit == "relation" || p.current().lit == "public":
 			member, err = p.relation()
-		} else {
+		case p.current().kind == token.IDENT && p.current().lit == "facts" && p.tokens[p.i+1].kind != token.LPAREN:
+			member, err = p.factSource()
+		default:
 			member, err = p.clause()
 		}
 		if err != nil {
@@ -224,6 +227,15 @@ func (p *parser) relation() (*syntax.Relation, error) {
 		return nil, err
 	}
 	return &syntax.Relation{Located: p.src.located(start, p.previous().end), Name: name.lit, Public: public, Parameters: parameters}, nil
+}
+
+func (p *parser) factSource() (*syntax.FactSource, error) {
+	start := p.advance().start
+	expr, err := p.cueExpr(false)
+	if err != nil {
+		return nil, err
+	}
+	return &syntax.FactSource{Located: p.src.located(start, expr.Span.End.Offset), Expr: expr}, nil
 }
 
 func (p *parser) parameters() ([]syntax.Parameter, error) {

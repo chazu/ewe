@@ -95,6 +95,15 @@ type Clause struct {
 
 func (*Clause) member() {}
 
+// FactSource is `facts <cue-expr>`. Resolution, not parsing, checks that the
+// expression's fields name relations and hold lists of parameter-keyed structs.
+type FactSource struct {
+	Located
+	Expr *CUEExpr
+}
+
+func (*FactSource) member() {}
+
 type Query struct {
 	Located
 	Goal    Goal

@@ -10,7 +10,7 @@ import (
 
 func builtinArity(name string) int {
 	switch name {
-	case "entails":
+	case "entails", "less":
 		return 2
 	case "refine", "field":
 		return 3

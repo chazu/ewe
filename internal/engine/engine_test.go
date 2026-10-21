@@ -582,3 +582,60 @@ ask field(cue {a: 1}, string, ?v)
 		}
 	}
 }
+
+func TestLess(t *testing.T) {
+	cases := []struct {
+		a, b   string
+		reason string // empty when a < b holds
+	}{
+		{"1", "2", ""},
+		{"-3", "-2", ""},
+		{"1.5", "2.25", ""},
+		{"1", "1.5", ""},
+		{"1.5", "2", ""},
+		{`"a"`, `"b"`, ""},
+		{`'a'`, `'b'`, ""},
+		{"2", "1", "not_less"},
+		{"3", "3", "not_less"},
+		{"2.0", "2", "not_less"},
+		{`"b"`, `"a"`, "not_less"},
+		{`"a"`, `"a"`, "not_less"},
+		{"int", "3", "not_comparable"},
+		{"1", ">2", "not_comparable"},
+		{"*1 | 2", "3", "not_comparable"},
+		{"1", "*2 | 3", "not_comparable"},
+		{"1", `"a"`, "not_comparable"},
+		{`"a"`, `'b'`, "not_comparable"},
+		{"false", "true", "not_comparable"},
+		{"null", "null", "not_comparable"},
+		{"cue {a: 1}", "cue {a: 2}", "not_comparable"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.a+" < "+tc.b, func(t *testing.T) {
+			p := program(t, "ask less("+tc.a+", "+tc.b+")")
+			r, err := engine.Evaluate(context.Background(), p, p.Queries[0], engine.QueryOptions(p.Queries[0]))
+			if err != nil || r.Search != "complete" {
+				t.Fatalf("less faulted: %+v, %v", r, err)
+			}
+			if tc.reason == "" {
+				if len(r.Answers) != 1 || len(r.Graph) != 2 || r.Graph[0].Kind != "less" || len(r.Graph[0].Inputs) != 2 {
+					t.Fatalf("less did not hold with a proof: %+v", r)
+				}
+			} else if len(r.Answers) != 0 || r.Rejected[tc.reason] != 1 || len(r.Rejected) != 1 {
+				t.Fatalf("want rejection %s, got %+v", tc.reason, r)
+			}
+		})
+	}
+	p := program(t, `object run {
+    relation step(n: int, event: string)
+    public relation before(first: string, later: string)
+    step(1, "list"); step(2, "delete"); step(3, "list"); step(int, "unknown")
+    before(?a, ?b) if { step(?i, ?a); step(?j, ?b); less(?i, ?j) }
+}
+ask run.before("delete", ?later)
+`)
+	r := evaluate(t, p, 0)
+	if got := strings.Join(stringsFor(t, r, "later"), ","); got != "list" || r.Rejected["not_comparable"] == 0 {
+		t.Fatalf("less did not order bound steps: %s, %+v", got, r.Rejected)
+	}
+}

@@ -298,6 +298,8 @@ func TestResolutionDiagnostics(t *testing.T) {
 		{"field arity", `ask field(cue {a: 1}, "a")`, "expects 3 arguments"},
 		{"field declaration", `object x { relation field(v: _) }`, "is reserved"},
 		{"field path kind", `ask field(cue {a: 1}, 1, ?v)`, "field path must be a CUE string"},
+		{"less arity", `ask less(1)`, "expects 2 arguments"},
+		{"less declaration", `object x { relation less(a: int, b: int) }`, "is reserved"},
 		{"field path type", `ask field(cue {a: 1}, int, ?v)`, "field path must be a CUE string"},
 		{"field path syntax", `ask field(cue {a: 1}, "a b[", ?v)`, "invalid field path"},
 		{"directed head", `object x { public relation r(); x.r() }`, "clause head must"},

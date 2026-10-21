@@ -304,6 +304,29 @@ func (e *evaluation) builtin(goal *resolve.Goal, current *instance, s *state) bo
 			return false
 		}
 		values = append(values, value)
+	case "less":
+		// CUE's < would select a default, so admit only values whose Kind is
+		// concrete. CUE itself rejects kinds it cannot order, or that differ.
+		if input.Kind() == cue.BottomKind || requirement.Kind() == cue.BottomKind {
+			e.result.Rejected["not_comparable"]++
+			return false
+		}
+		if !e.work(2) {
+			return false
+		}
+		pair := e.top.FillPath(cue.MakePath(cue.Str("a")), input).FillPath(cue.MakePath(cue.Str("b")), requirement)
+		less, err := e.program.Context.CompileString("a < b", cue.Scope(pair)).Bool()
+		if !e.checkContext() {
+			return false
+		}
+		if err != nil {
+			e.result.Rejected["not_comparable"]++
+			return false
+		}
+		if !less {
+			e.result.Rejected["not_less"]++
+			return false
+		}
 	default:
 		e.err = fmt.Errorf("unknown builtin %s", goal.Builtin)
 		return false

@@ -79,6 +79,7 @@ type instance struct {
 	deps   map[*resolve.Parameter]*instance
 	args   []cue.Value
 	exprs  map[*syntax.CUEExpr]cue.Value
+	facts  map[*resolve.FactSource][]resolve.Fact
 }
 
 type tuple struct {

@@ -2,6 +2,7 @@ package engine_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -347,5 +348,180 @@ ask data(2).value(?v)
 	}
 	if value, err := r.Answers[0].Values["v"].Int64(); err != nil || value != 3 {
 		t.Fatalf("runtime reloaded or lost the original schema snapshot: %d, %v", value, err)
+	}
+}
+
+func traceModule(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for name, content := range map[string]string{
+		"cue.mod/module.cue": "module: \"trace.example/test@v0\"\nlanguage: version: \"v0.16.0\"\n",
+		"trace/trace.cue": `package trace
+
+runs: {
+	first: {
+		edge: [
+			{a: "a", b: "b"},
+			{a: "b", b: "c"},
+		]
+		zero: [{}]
+	}
+	second: edge: [{a: "x", b: "y"}]
+	mistyped: edge: [{a: 1, b: "c"}, {a: "p", b: "q"}]
+	misshaped: edge: [{a: "a"}]
+}
+`,
+	} {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(dir, name)), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+func moduleProgram(t *testing.T, dir, source string) *resolve.Program {
+	t.Helper()
+	f, err := parser.Parse(filepath.Join(dir, "main.ewe"), []byte(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := resolve.Resolve(f, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+func bindings(r engine.Result) string {
+	var out []string
+	for _, answer := range r.Answers {
+		var names []string
+		for name := range answer.Bindings {
+			names = append(names, name)
+		}
+		sort.Strings(names)
+		var row []string
+		for _, name := range names {
+			row = append(row, name+"="+answer.Bindings[name])
+		}
+		out = append(out, strings.Join(row, " "))
+	}
+	sort.Strings(out)
+	return strings.Join(out, "; ")
+}
+
+func TestLoadedFactsMatchLiteralFacts(t *testing.T) {
+	dir := traceModule(t)
+	p := moduleProgram(t, dir, `use cue "trace.example/test/trace" as trace
+protocol Graph { relation edge(a: string, b: string); relation zero() }
+object loaded implements Graph { facts trace.runs.first }
+object literal implements Graph { edge("a", "b"); edge("b", "c"); zero() }
+object both implements Graph { edge("a", "b"); facts trace.runs.first }
+object reach(g: Graph) {
+    public relation path(a: string, b: string)
+    path(?a, ?b) if { g.edge(?a, ?b) }
+    path(?a, ?c) if { g.edge(?a, ?b); path(?b, ?c) }
+}
+ask reach(loaded).path(?a, ?b)
+ask reach(literal).path(?a, ?b)
+ask loaded.edge(?a, ?b)
+ask both.edge(?a, ?b)
+ask loaded.zero()
+`)
+	loaded, literal := evaluate(t, p, 0), evaluate(t, p, 1)
+	if got, want := bindings(loaded), bindings(literal); got != want || len(loaded.Answers) != 3 || loaded.Search != "complete" {
+		t.Fatalf("loaded facts answered %q, literal facts %q", got, want)
+	}
+	r := evaluate(t, p, 2)
+	var data string
+	for _, node := range r.Graph {
+		if node.Kind == "fact" {
+			data = filepath.Join(dir, "trace/trace.cue")
+			if node.Span.Start.Filename != data || node.Span.Start.Line != 6 && node.Span.Start.Line != 7 {
+				t.Fatalf("loaded fact proof does not name its data element: %+v", node.Span.Start)
+			}
+			if strings.Join(node.Inputs, ",") != `"a","b"` && strings.Join(node.Inputs, ",") != `"b","c"` {
+				t.Fatalf("loaded fact inputs: %v", node.Inputs)
+			}
+		}
+	}
+	if data == "" {
+		t.Fatal("no loaded fact proof")
+	}
+	r = evaluate(t, p, 3)
+	if len(r.Answers) != 2 {
+		t.Fatalf("literal and loaded copies of a fact were not one answer: %s", bindings(r))
+	}
+	for _, node := range r.Graph {
+		if node.Kind == "answer" && strings.HasPrefix(strings.Join(node.Inputs, ","), `"a","b"`) && len(node.Children) != 2 {
+			t.Fatalf("a fact stated twice lost a supporting proof: %+v", node)
+		}
+	}
+	if r := evaluate(t, p, 4); len(r.Answers) != 1 {
+		t.Fatalf("zero-arity loaded fact: %+v", r)
+	}
+}
+
+func TestParameterizedFactSources(t *testing.T) {
+	dir := traceModule(t)
+	p := moduleProgram(t, dir, `use cue "trace.example/test/trace" as trace
+object run(name: string) {
+    public relation edge(a: string, b: string)
+    relation zero()
+    facts trace.runs[name]
+}
+ask run("first").edge(?a, ?b)
+ask run("second").edge(?a, ?b)
+ask run("mistyped").edge(?a, ?b)
+ask run("misshaped").edge(?a, ?b)
+ask run("absent").edge(?a, ?b)
+`)
+	if got := bindings(evaluate(t, p, 0)); got != `a="a" b="b"; a="b" b="c"` {
+		t.Fatalf("first run: %s", got)
+	}
+	if got := bindings(evaluate(t, p, 1)); got != `a="x" b="y"` {
+		t.Fatalf("instances shared data: %s", got)
+	}
+	r := evaluate(t, p, 2)
+	if got := bindings(r); got != `a="p" b="q"` || r.Rejected["constraint_conflict"] == 0 || r.Search != "complete" {
+		t.Fatalf("a conflicting loaded fact was not a branch rejection: %s %+v", got, r)
+	}
+	for _, index := range []int{3, 4} {
+		r, err := engine.Evaluate(context.Background(), p, p.Queries[index], engine.QueryOptions(p.Queries[index]))
+		var diagnostic *resolve.Error
+		if !errors.As(err, &diagnostic) || r.Search != "error" || !strings.Contains(err.Error(), "fact source in run@1") || diagnostic.Span.Start.Line != 5 {
+			t.Fatalf("query %d: shape fault was not an anchored evaluator error: %+v, %v", index+1, r, err)
+		}
+	}
+}
+
+func TestBudgetBoundsLoadedFacts(t *testing.T) {
+	var data strings.Builder
+	data.WriteString("{value: [")
+	for i := 0; i < 100; i++ {
+		fmt.Fprintf(&data, "{v: %d},", i)
+	}
+	data.WriteString("]}")
+	p := program(t, "object data { public relation value(v: int); public relation other(); facts "+data.String()+" }\nask data.value(?v)\nask data.other() with {work_limit: 90}")
+	if r := evaluate(t, p, 0); len(r.Answers) != 100 || r.Search != "complete" {
+		t.Fatalf("unbounded run: %d %s", len(r.Answers), r.Search)
+	}
+	for _, limit := range []int64{20, 600} {
+		options := engine.QueryOptions(p.Queries[0])
+		options.WorkLimit = limit
+		r, err := engine.Evaluate(context.Background(), p, p.Queries[0], options)
+		if err != nil || r.Search != "incomplete" || r.Reason != "work_limit" || len(r.Answers) >= 100 || r.Work > limit {
+			t.Fatalf("limit %d: count=%d search=%s reason=%s work=%d error=%v", limit, len(r.Answers), r.Search, r.Reason, r.Work, err)
+		}
+		if limit == 600 && len(r.Answers) == 0 {
+			t.Fatal("budgeted run discarded loaded answers it had found")
+		}
+		assertGraph(t, r.Graph)
+	}
+	if r := evaluate(t, p, 1); r.Search != "incomplete" || r.Reason != "work_limit" {
+		t.Fatalf("reading a fact source was not charged to the budget: %+v", r)
 	}
 }

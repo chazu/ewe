@@ -8,6 +8,7 @@ import (
 
 	"cuelang.org/go/cue"
 	"github.com/chazu/ewe/internal/resolve"
+	"github.com/chazu/ewe/internal/syntax"
 )
 
 // Evaluate computes a demand-driven positive fixed point. Public CUE operations
@@ -141,20 +142,70 @@ func (e *evaluation) expand(table *table) {
 			if !ok {
 				continue
 			}
-			inputs, ok := e.texts(value.values)
-			if !ok {
-				return
-			}
 			kind := "fact"
 			if clause.Syntax.Rule {
 				kind = "rule"
 			}
-			proof := e.proof(kind, table.instance.id, table.relation.Name, clause.Syntax.Span, inputs, row.children)
-			if proof != "" {
-				e.add(table, value, proof, inputs)
+			if !e.emit(table, kind, clause.Syntax.Span, value, row.children) {
+				return
 			}
 		}
 	}
+	for _, source := range table.instance.object.FactSources {
+		facts, ok := e.facts(source, table.instance)
+		if !ok {
+			return
+		}
+		for _, fact := range facts {
+			if fact.Relation.Name != table.relation.Name || !e.work(1) {
+				continue
+			}
+			value, valid := tuple{}, true
+			for i, v := range fact.Values {
+				if v, valid = e.unify(v, table.domains[i]); !valid {
+					break
+				}
+				value.values = append(value.values, v)
+				value.groups = append(value.groups, i)
+			}
+			if valid && !e.emit(table, "fact", fact.Span, value, nil) {
+				return
+			}
+		}
+	}
+}
+
+func (e *evaluation) emit(table *table, kind string, span syntax.Span, value tuple, children []string) bool {
+	inputs, ok := e.texts(value.values)
+	if !ok {
+		return false
+	}
+	if proof := e.proof(kind, table.instance.id, table.relation.Name, span, inputs, children); proof != "" {
+		e.add(table, value, proof, inputs)
+	}
+	return true
+}
+
+// facts reads a fact source once per instance. Shape faults are evaluator
+// errors; a value conflicting with a relation domain is rejected per fact.
+func (e *evaluation) facts(source *resolve.FactSource, current *instance) ([]resolve.Fact, bool) {
+	if facts, ok := current.facts[source]; ok {
+		return facts, true
+	}
+	value, ok := e.expression(source.Syntax.Expr, current)
+	if !ok {
+		return nil, false
+	}
+	facts, err := e.program.Facts(current.object, source, value, func() bool { return e.work(1) })
+	if !e.work(0) {
+		return nil, false
+	}
+	if err != nil {
+		e.err = &resolve.Error{Span: source.Syntax.Span, Message: "fact source in " + current.id + ": " + err.Error(), Cause: err}
+		return nil, false
+	}
+	current.facts[source] = facts
+	return facts, true
 }
 
 func (e *evaluation) add(table *table, value tuple, proof string, inputs []string) {

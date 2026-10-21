@@ -12,7 +12,7 @@ func (e *evaluation) proof(kind, instance, relation string, span syntax.Span, in
 	if !e.work(1) {
 		return ""
 	}
-	k := key(kind, instance, relation, span.Start.Offset, inputs, children)
+	k := key(kind, instance, relation, span.Start.Filename, span.Start.Offset, inputs, children)
 	if node := e.nodeKeys[k]; node != nil {
 		return node.ID
 	}

@@ -78,7 +78,7 @@ func (e *evaluation) materialize(binding *resolve.ObjectBinding, caller *instanc
 	if !e.work(0) {
 		return nil, false
 	}
-	i := &instance{id: fmt.Sprintf("%s@%d", object.Syntax.Name, len(e.instances)+1), object: object, scope: scope, deps: deps, args: args, exprs: make(map[*syntax.CUEExpr]cue.Value)}
+	i := &instance{id: fmt.Sprintf("%s@%d", object.Syntax.Name, len(e.instances)+1), object: object, scope: scope, deps: deps, args: args, exprs: make(map[*syntax.CUEExpr]cue.Value), facts: make(map[*resolve.FactSource][]resolve.Fact)}
 	e.instances = append(e.instances, i)
 	return i, true
 }

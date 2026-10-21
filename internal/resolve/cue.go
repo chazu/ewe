@@ -92,10 +92,7 @@ func importSource(imp *syntax.Import) string {
 	return "import " + imp.Alias + " " + strconv.Quote(imp.Path) + "\n"
 }
 
-// expressionFile names the virtual file holding each compiled Ewe expression.
-const expressionFile = "ewe__expression__.cue"
-
-func (e *environment) expressionPath() string { return filepath.Join(e.dir, expressionFile) }
+func (e *environment) expressionPath() string { return filepath.Join(e.dir, "ewe__expression__.cue") }
 
 type piece struct {
 	offset, length int

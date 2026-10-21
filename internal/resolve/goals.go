@@ -153,10 +153,7 @@ func fieldPath(v cue.Value) error {
 	if !v.IsConcrete() {
 		return nil
 	}
-	text, err := v.String()
-	if err != nil {
-		return fmt.Errorf("field path must be a CUE string: %v", err)
-	}
+	text, _ := v.String()
 	if err := cue.ParsePath(text).Err(); err != nil {
 		return fmt.Errorf("invalid field path %q: %v", text, err)
 	}

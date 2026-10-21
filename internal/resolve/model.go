@@ -64,11 +64,26 @@ type Protocol struct {
 }
 
 type Object struct {
-	Syntax     *syntax.Object
-	Parameters []*Parameter
-	Relations  map[string]*Relation
-	Clauses    []*Clause
-	Scope      cue.Value // CUE-valued parameters at their declared constraints
+	Syntax      *syntax.Object
+	Parameters  []*Parameter
+	Relations   map[string]*Relation
+	Clauses     []*Clause
+	FactSources []*FactSource
+	Scope       cue.Value // CUE-valued parameters at their declared constraints
+}
+
+// FactSource supplies an object's facts from CUE data. Value is compiled in
+// the object's declared parameter scope; evaluation recompiles it per instance.
+type FactSource struct {
+	Syntax *syntax.FactSource
+	Value  cue.Value
+}
+
+// Fact is one element read from a fact source, its fields in parameter order.
+type Fact struct {
+	Relation *Relation
+	Values   []cue.Value
+	Span     syntax.Span
 }
 
 type Parameter struct {

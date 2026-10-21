@@ -92,6 +92,11 @@ func importSource(imp *syntax.Import) string {
 	return "import " + imp.Alias + " " + strconv.Quote(imp.Path) + "\n"
 }
 
+// expressionFile names the virtual file holding each compiled Ewe expression.
+const expressionFile = "ewe__expression__.cue"
+
+func (e *environment) expressionPath() string { return filepath.Join(e.dir, expressionFile) }
+
 type piece struct {
 	offset, length int
 	span           syntax.Span
@@ -130,7 +135,7 @@ func (e *environment) compile(text string, scope cue.Value, anchor syntax.Node, 
 			prefix.WriteString(importSource(imp))
 		}
 	}
-	filename := filepath.Join(e.dir, "ewe__expression__.cue")
+	filename := e.expressionPath()
 	f, err := cueparser.ParseFile(filename, prefix.String()+text, version)
 	if err != nil {
 		return cue.Value{}, cueDiagnostic(e.program.Syntax, anchor, err, filename, prefix.Len(), pieces, "CUE expression")

@@ -74,12 +74,19 @@ func Resolve(file *syntax.File, config *load.Config) (*Program, error) {
 	}
 	for _, object := range r.objects {
 		for _, member := range object.Syntax.Members {
-			if declaration, ok := member.(*syntax.Clause); ok {
+			switch declaration := member.(type) {
+			case *syntax.Clause:
 				clause, err := r.clause(object, declaration)
 				if err != nil {
 					return nil, err
 				}
 				object.Clauses = append(object.Clauses, clause)
+			case *syntax.FactSource:
+				source, err := r.factSource(object, declaration)
+				if err != nil {
+					return nil, err
+				}
+				object.FactSources = append(object.FactSources, source)
 			}
 		}
 	}
@@ -103,8 +110,8 @@ type resolver struct {
 }
 
 func (r *resolver) relation(decl *syntax.Relation, scope cue.Value) (*Relation, error) {
-	if builtinArity(decl.Name) >= 0 {
-		return nil, errorAt(decl, "relation name is reserved for builtin "+decl.Name, nil)
+	if reserved(decl.Name) {
+		return nil, errorAt(decl, "relation name "+decl.Name+" is reserved", nil)
 	}
 	relation := &Relation{Syntax: decl, Name: decl.Name, Public: decl.Public}
 	names := make(map[string]bool)

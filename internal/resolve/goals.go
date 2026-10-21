@@ -19,8 +19,10 @@ func builtinArity(name string) int {
 	}
 }
 
+func reserved(name string) bool { return name == "facts" || builtinArity(name) >= 0 }
+
 func (r *resolver) clause(object *Object, declaration *syntax.Clause) (*Clause, error) {
-	if declaration.Head.Receiver != nil || builtinArity(declaration.Head.Relation) >= 0 {
+	if declaration.Head.Receiver != nil || reserved(declaration.Head.Relation) {
 		return nil, errorAt(&declaration.Head, "clause head must name a local relation", nil)
 	}
 	clause := &Clause{Syntax: declaration, Variables: make(map[string]*Variable)}

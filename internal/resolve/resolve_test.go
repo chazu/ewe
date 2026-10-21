@@ -293,7 +293,7 @@ func TestResolutionDiagnostics(t *testing.T) {
 		{"unknown query relation", `object x {}; ask x.missing()`, "unknown relation"},
 		{"arity", `object x { public relation r(v: int) }; ask x.r()`, "expects 1 arguments"},
 		{"builtin arity", `ask entails(1)`, "expects 2 arguments"},
-		{"builtin declaration", `object x { relation refine() }`, "reserved for builtin"},
+		{"builtin declaration", `object x { relation refine() }`, "is reserved"},
 		{"builtin head", `object x { entails(1, int) }`, "clause head must"},
 		{"directed head", `object x { public relation r(); x.r() }`, "clause head must"},
 		{"private query", `object x { relation r() }; ask x.r()`, "is private"},
@@ -422,5 +422,76 @@ ask data.label(?v)
 		if err != nil || value != label {
 			t.Fatalf("stale CUE import snapshot: %q, %v", value, err)
 		}
+	}
+}
+
+func TestFactSourceDiagnostics(t *testing.T) {
+	cases := []struct{ name, facts, message string }{
+		{"unknown relation", `{edge: [{a: 1, b: 2}], missing: []}`, "field missing names no relation"},
+		{"not a struct", `[{a: 1, b: 2}]`, "want a struct of relation fields"},
+		{"not a list", `{edge: {a: 1, b: 2}}`, "edge: want a list of facts"},
+		{"default list", `{edge: *[] | [{a: 1, b: 2}]}`, "not a disjunction with a default"},
+		{"not a struct element", `{edge: [{a: 1, b: 2}, 3]}`, "edge fact 2: want a struct"},
+		{"missing field", `{edge: [{a: 1}]}`, "edge fact 1: missing field b"},
+		{"optional field is missing", `{edge: [{a: 1, b?: 2}]}`, "edge fact 1: missing field b"},
+		{"extra field", `{edge: [{a: 1, b: 2, c: 3}]}`, "edge fact 1: unexpected field c"},
+		{"incompatible value", `{edge: [{a: 1, b: 2}, {a: 1, b: "two"}]}`, "edge fact 2 field b conflicts with relation edge"},
+		{"unparameterized incomplete source", `{edge: [{a: 1, b: 2}]}.absent`, "fact source: "},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			source := "object x {\n    relation edge(a: int, b: int)\n    facts " + tc.facts + "\n}\n"
+			p, err := resolve.Resolve(parsed(t, "broken.ewe", source), &load.Config{Dir: t.TempDir()})
+			var diagnostic *resolve.Error
+			if p != nil || !errors.As(err, &diagnostic) || !strings.Contains(diagnostic.Message, tc.message) {
+				t.Fatalf("expected %q, got program=%v error=%v", tc.message, p, err)
+			}
+			if start := diagnostic.Span.Start; start.Filename != "broken.ewe" || start.Offset != strings.Index(source, "facts") || start.Line != 3 {
+				t.Fatalf("diagnostic not anchored at the facts member: %+v", diagnostic.Span)
+			}
+		})
+	}
+	for _, source := range []string{`object x { facts(1) }`, `object x { relation facts() }`, `object x { relation r(); r() if { facts() } }`} {
+		if _, err := resolve.Resolve(parsed(t, "broken.ewe", source), &load.Config{Dir: t.TempDir()}); err == nil {
+			t.Fatalf("facts used as a relation: %s", source)
+		}
+	}
+}
+
+func TestFactSources(t *testing.T) {
+	p := resolved(t, `protocol Trace { relation step(n: int, label: string) }
+object recorded implements Trace {
+    relation edge(a: int, b: int)
+    facts {step: [{n: 1, label: "a"}, {label: "b", n: 2}], edge: [{a: 1, b: 2}]}
+    facts {edge: []}
+}
+object run(name: string) implements Trace {
+    facts {clean: {step: [{n: 1, label: "a"}]}, other: {step: "not a list"}}[name]
+}
+`)
+	recorded := p.Objects["recorded"]
+	if len(recorded.FactSources) != 2 {
+		t.Fatalf("got %d fact sources", len(recorded.FactSources))
+	}
+	facts, err := p.Facts(recorded, recorded.FactSources[0], recorded.FactSources[0].Value, func() bool { return true })
+	if err != nil || len(facts) != 3 {
+		t.Fatalf("facts: %d, %v", len(facts), err)
+	}
+	if facts[1].Relation != recorded.Relations["step"] || facts[2].Relation != recorded.Relations["edge"] {
+		t.Fatal("facts lost their relations")
+	}
+	if label, err := facts[1].Values[1].String(); err != nil || label != "b" {
+		t.Fatalf("fields were not read by parameter name: %q, %v", label, err)
+	}
+	if facts[0].Span != recorded.FactSources[0].Syntax.Span {
+		t.Fatalf("inline fact did not fall back to the member span: %+v", facts[0].Span)
+	}
+	read := 0
+	facts, err = p.Facts(recorded, recorded.FactSources[0], recorded.FactSources[0].Value, func() bool { read++; return read < 4 })
+	if err != nil || len(facts) != 1 {
+		t.Fatalf("refused charge did not stop reading: %d, %v", len(facts), err)
+	}
+	if run := p.Objects["run"]; len(run.FactSources) != 1 {
+		t.Fatal("parameter-dependent fact source was not deferred to evaluation")
 	}
 }

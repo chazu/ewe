@@ -370,6 +370,10 @@ runs: {
 	mistyped: edge: [{a: 1, b: "c"}, {a: "p", b: "q"}]
 	misshaped: edge: [{a: "a"}]
 }
+
+#Item: {id: string, ok: bool}
+raw: [{k: "a", items: a: {id: "a", ok: true}}, {k: "b", items: b: {id: "b", ok: bool}}]
+projected: item: [for x in raw {item: x.items[x.k]}]
 `,
 	} {
 		if err := os.MkdirAll(filepath.Dir(filepath.Join(dir, name)), 0755); err != nil {
@@ -637,5 +641,21 @@ ask run.before("delete", ?later)
 	r := evaluate(t, p, 0)
 	if got := strings.Join(stringsFor(t, r, "later"), ","); got != "list" || r.Rejected["not_comparable"] == 0 {
 		t.Fatalf("less did not order bound steps: %s, %+v", got, r.Rejected)
+	}
+}
+
+func TestFactsFromComprehensions(t *testing.T) {
+	p := moduleProgram(t, traceModule(t), `use cue "trace.example/test/trace" as trace
+object projected {
+    relation item(item: trace.#Item)
+    public relation good(id: string)
+    facts trace.projected
+    good(?id) if { item(?i); entails(?i, cue {ok: true}); field(?i, "id", ?id) }
+}
+ask projected.good(?id)
+`)
+	r, err := engine.Evaluate(context.Background(), p, p.Queries[0], engine.QueryOptions(p.Queries[0]))
+	if err != nil || strings.Join(stringsFor(t, r, "id"), ",") != "a" {
+		t.Fatalf("facts projected by a comprehension: %+v, %v", r, err)
 	}
 }

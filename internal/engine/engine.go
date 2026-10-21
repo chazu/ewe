@@ -188,6 +188,9 @@ func (e *evaluation) emit(table *table, kind string, span syntax.Span, value tup
 
 // facts reads a fact source once per instance. Shape faults are evaluator
 // errors; a value conflicting with a relation domain is rejected per fact.
+// CUE exports a value derived inside a comprehension, once unified with
+// another, through references to the comprehension's unbound variables, so
+// each loaded value is rebuilt from its own exported syntax first.
 func (e *evaluation) facts(source *resolve.FactSource, current *instance) ([]resolve.Fact, bool) {
 	if facts, ok := current.facts[source]; ok {
 		return facts, true
@@ -203,6 +206,13 @@ func (e *evaluation) facts(source *resolve.FactSource, current *instance) ([]res
 	if err != nil {
 		e.err = &resolve.Error{Span: source.Syntax.Span, Message: "fact source in " + current.id + ": " + err.Error(), Cause: err}
 		return nil, false
+	}
+	for _, fact := range facts {
+		for i, value := range fact.Values {
+			if fact.Values[i], ok = e.normalize(value); !ok {
+				return nil, false
+			}
+		}
 	}
 	current.facts[source] = facts
 	return facts, true

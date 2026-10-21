@@ -555,6 +555,7 @@ ask users.gone(?id)
 ask users.pick(?v)
 ask field(cue {a: 1}, *"a b[" | "a", ?v)
 ask field(cue {a: 1}, string, ?v)
+ask field(*{s: "a"} | {s: "b"}, "s", ?v)
 `)
 	r := evaluate(t, p, 0)
 	if len(r.Answers) != 1 || r.Answers[0].Values["v"].Unify(p.Context.CompileString(`{c: [1, 2]}`)).Validate() != nil {
@@ -584,6 +585,9 @@ ask field(cue {a: 1}, string, ?v)
 		if r := evaluate(t, p, index); len(r.Answers) != 0 || r.Rejected["field_path"] != 1 {
 			t.Fatalf("query %d: a non-concrete literal path was not a rejected branch: %+v", index+1, r)
 		}
+	}
+	if r := evaluate(t, p, 9); len(r.Answers) != 0 || r.Rejected["field_absent"] != 1 {
+		t.Fatalf("field selected the default record of a disjunction: %+v", r.Answers)
 	}
 }
 
